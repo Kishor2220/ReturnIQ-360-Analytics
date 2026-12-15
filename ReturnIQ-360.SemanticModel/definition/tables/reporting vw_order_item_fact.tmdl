@@ -1,0 +1,369 @@
+table 'reporting vw_order_item_fact'
+	lineageTag: b87eef76-7bd8-4df4-96df-9484a372b65b
+
+	measure 'Total Orders' =
+			
+			DISTINCTCOUNT('reporting vw_order_item_fact'[order_id])
+		formatString: 0
+		lineageTag: 17d01bea-74de-4cfb-b9f2-820f4a7581ce
+
+	measure 'Total Order Items' =
+			
+			COUNTROWS('reporting vw_order_item_fact')
+		formatString: 0
+		lineageTag: 031452ab-747a-4850-8fe5-ab9360b85687
+
+	measure 'Total Product Revenue' =
+			
+			SUM('reporting vw_order_item_fact'[price])
+		formatString: "R$" #,##0.00;[Red]-"R$" #,##0.00;"R$" 0.00
+		lineageTag: b517d900-fcbe-4685-80fa-dd818c9d6c16
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Return Cases' =
+			
+			COUNTROWS('reporting vw_return_case_fact')
+		formatString: 0
+		lineageTag: 6440e0a4-c003-4b64-b849-1d46eaeb2187
+
+	measure 'Net Return Loss' =
+			
+			SUM('reporting vw_return_case_fact'[net_return_loss])
+		formatString: "R$" #,##0.00;[Red]-"R$" #,##0.00;"R$" 0.00
+		lineageTag: f0b6b904-32df-4d49-a113-786baa4daa34
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Order Items (Complete Months)' =
+			VAR FinalHistoricalMonth =
+				CALCULATE(MAX('reporting vw_order_item_fact'[purchase_month]), REMOVEFILTERS('reporting vw_order_item_fact'))
+			RETURN
+				IF(MAX('reporting vw_order_item_fact'[purchase_month]) = FinalHistoricalMonth, BLANK(), [Total Order Items])
+		formatString: 0
+		lineageTag: d6d69c43-aeeb-4eeb-ab2f-e8f59d1c8182
+
+	measure 'Incomplete Historical Month' = CALCULATE(MAX('reporting vw_order_item_fact'[purchase_month]), REMOVEFILTERS('reporting vw_order_item_fact'))
+		formatString: MMM yyyy
+		lineageTag: 5f849a6d-d4b8-49da-8831-ae6600af82e6
+
+	measure 'Delivered Orders' = CALCULATE(DISTINCTCOUNT('reporting vw_order_item_fact'[order_id]), 'reporting vw_order_item_fact'[order_status] = "delivered")
+		formatString: 0
+		lineageTag: 4b641568-5055-4f23-bfd2-d72b17fe7318
+
+	measure 'Total Return Requests' = [Return Case Count]
+		formatString: 0
+		lineageTag: 0255eeeb-6893-4be9-bb73-0c2e4acf670b
+
+	measure 'Delivered Items' = CALCULATE(COUNTROWS('reporting vw_order_item_fact'), 'reporting vw_order_item_fact'[order_status] = "delivered", KEEPFILTERS(NOT ISBLANK('reporting vw_order_item_fact'[delivered_at])))
+		formatString: 0
+		lineageTag: 5e3900f4-ef66-42e8-99c5-d68acdde126e
+
+	measure 'Total Delivered Product Revenue' = CALCULATE(SUM('reporting vw_order_item_fact'[price]), 'reporting vw_order_item_fact'[order_status] = "delivered")
+		formatString: "R$" #,##0.00;[Red]-"R$" #,##0.00;"R$" 0.00
+		lineageTag: 541fccb4-286f-406b-a661-7676fbf49d49
+
+	measure 'Approved Returns' = CALCULATE(COUNTROWS('reporting vw_return_case_fact'), 'reporting vw_return_case_fact'[decision] = "APPROVED")
+		formatString: 0
+		lineageTag: 4b8bf219-3fd4-414c-88ed-8380e23d6ff3
+
+	measure 'Rejected Returns' = CALCULATE(COUNTROWS('reporting vw_return_case_fact'), 'reporting vw_return_case_fact'[decision] = "REJECTED")
+		formatString: 0
+		lineageTag: 401cd68f-5216-41cc-bf86-360ce460d76b
+
+	measure 'Refunded Returns' = CALCULATE(COUNTROWS('reporting vw_return_case_fact'), FILTER('reporting vw_return_case_fact', NOT ISBLANK('reporting vw_return_case_fact'[refund_at])))
+		formatString: 0
+		lineageTag: b0bcfa5c-784e-49ca-b3fb-064f70cd71f5
+
+	measure 'Returned Items' = [Approved Returns]
+		formatString: 0
+		lineageTag: 553dd610-0c4f-43b0-bc89-efbad2ae1352
+
+	measure 'Return Rate' = [Approved Return Rate]
+		formatString: 0.00%
+		lineageTag: db0c6874-d501-4fec-92d3-3b724d189106
+
+	measure 'Requested Return Rate' = DIVIDE([Total Return Requests], [Delivered Items], 0)
+		formatString: 0.00%
+		lineageTag: 31ae2cd4-16e9-4c0c-8ba6-b1a4cdf8e324
+
+	measure 'Approved Return Rate' = DIVIDE([Approved Returns], [Delivered Items], 0)
+		formatString: 0.00%
+		lineageTag: 28823b43-61fd-40ed-9cac-4cf6ce57b977
+
+	measure 'Rejected Return Rate' = DIVIDE([Rejected Returns], [Delivered Items], 0)
+		formatString: 0.00%
+		lineageTag: a8193fb5-285d-44f6-8c53-bfe442344e2e
+
+	measure 'Approval Rate' = DIVIDE([Approved Returns], [Total Return Requests], 0)
+		formatString: 0.00%
+		lineageTag: 9ba1e4d9-f59e-48c9-9daf-c11535811b57
+
+	measure 'Total Refund Amount' = CALCULATE(SUM('reporting vw_return_case_fact'[refund_amount]), 'reporting vw_return_case_fact'[decision] = "APPROVED")
+		formatString: "R$" #,##0.00;[Red]-"R$" #,##0.00;"R$" 0.00
+		lineageTag: 11f8da72-240e-4f5b-9e6b-5345223499e6
+
+	measure 'Reverse Shipping Cost' = CALCULATE(SUM('reporting vw_return_case_fact'[return_shipping_cost]), 'reporting vw_return_case_fact'[decision] = "APPROVED")
+		formatString: "R$" #,##0.00;[Red]-"R$" #,##0.00;"R$" 0.00
+		lineageTag: a01d5302-e6ef-479a-88a4-e06b7544e925
+
+	measure 'Inspection Cost' = CALCULATE(SUM('reporting vw_return_case_fact'[inspection_cost]), 'reporting vw_return_case_fact'[decision] = "APPROVED")
+		formatString: "R$" #,##0.00;[Red]-"R$" #,##0.00;"R$" 0.00
+		lineageTag: bcbda0ac-fc35-4fba-9cd7-b9b549f51409
+
+	measure 'Repair Cost' = CALCULATE(SUM('reporting vw_return_case_fact'[repair_cost]), 'reporting vw_return_case_fact'[decision] = "APPROVED")
+		formatString: "R$" #,##0.00;[Red]-"R$" #,##0.00;"R$" 0.00
+		lineageTag: 580e37e1-4d70-498c-969e-182bb9c282ab
+
+	measure 'Recovery Value' = CALCULATE(SUM('reporting vw_return_case_fact'[recovery_value]), 'reporting vw_return_case_fact'[decision] = "APPROVED")
+		formatString: "R$" #,##0.00;[Red]-"R$" #,##0.00;"R$" 0.00
+		lineageTag: 47d72cd7-07de-40a6-b8ed-943728981fbc
+
+	measure 'Recovery Rate' = DIVIDE([Recovery Value], [Total Refund Amount], 0)
+		formatString: 0.00%
+		lineageTag: f3faa04b-224d-4581-a278-f8093aa213a0
+
+	measure 'Average Refund Duration Hours' = CALCULATE(AVERAGE('reporting vw_return_case_fact'[refund_duration_hours]), 'reporting vw_return_case_fact'[decision] = "APPROVED")
+		formatString: 0.00
+		lineageTag: 45428439-f91c-4d88-bb39-076a012c9fae
+
+	measure 'Average Return Cost' = DIVIDE([Reverse Shipping Cost] + [Inspection Cost] + [Repair Cost], [Approved Returns], 0)
+		formatString: "R$" #,##0.00;[Red]-"R$" #,##0.00;"R$" 0.00
+		lineageTag: 670ea9b5-acea-49fd-8013-59318816e846
+
+	measure 'Return Reduction %' = SELECTEDVALUE('reporting vw_return_reduction_scenarios'[reduction_rate], 0)
+		formatString: 0%
+		lineageTag: e6272dc1-9989-4065-ba70-d780e0067afb
+
+	measure 'Estimated Avoided Return Loss' = [Net Return Loss] * [Return Reduction %]
+		formatString: "R$" #,##0.00;[Red]-"R$" #,##0.00;"R$" 0.00
+		lineageTag: 5e172a5c-4d36-4408-8a52-fbbeb465569a
+
+	measure 'Projected Remaining Return Loss' = [Net Return Loss] - [Estimated Avoided Return Loss]
+		formatString: "R$" #,##0.00;[Red]-"R$" #,##0.00;"R$" 0.00
+		lineageTag: c9470079-1602-415d-8296-bad6870b19da
+
+	measure 'Duplicate Historical Item Keys' = COUNTROWS('reporting vw_order_item_fact') - DISTINCTCOUNT('reporting vw_order_item_fact'[order_item_key])
+		formatString: 0
+		lineageTag: fef529f6-2fc8-426b-bef0-e9daf489c9b7
+
+	measure 'Cross-Batch Reused Historical Items' = COUNTROWS(FILTER(VALUES('reporting vw_return_case_fact'[order_item_key]), CALCULATE(DISTINCTCOUNT('reporting vw_return_case_fact'[run_id])) > 1))
+		formatString: 0
+		lineageTag: b0809bbb-7983-4cf8-a715-cf734a45e3b1
+
+	measure 'Financial Reconciliation Difference' = ROUND(COALESCE([Net Return Loss] - ([Total Refund Amount] + [Reverse Shipping Cost] + [Inspection Cost] + [Repair Cost] - [Recovery Value]), 0), 2)
+		formatString: "R$" #,##0.00;-"R$" #,##0.00;"R$" 0.00
+		lineageTag: 7531ce21-4dc1-4c33-948c-f92a07e5c15f
+
+	measure 'Average Historical Item Weight (g)' = AVERAGE('reporting vw_order_item_fact'[weight_g])
+		formatString: #,##0.0
+		lineageTag: d15e0ea8-6feb-477d-b28d-7048d8a574ae
+
+	measure 'Missing Product Categories' = CALCULATE(COUNTROWS('reporting vw_order_item_fact'), ISBLANK('reporting vw_order_item_fact'[category_name_en]))
+		formatString: #,##0
+		lineageTag: 5d2ebe49-ebab-4e05-985b-05c29f6b503c
+
+	measure 'Approved Cases Missing Refund' = COALESCE(CALCULATE(COUNTROWS('reporting vw_return_case_fact'), 'reporting vw_return_case_fact'[decision] = "APPROVED", ISBLANK('reporting vw_return_case_fact'[refund_at])), 0)
+		formatString: #,##0
+		lineageTag: a86e1afd-57bb-48a0-9ca1-b7e367b627bb
+
+	measure 'Rejected Cases With Refund' = COALESCE(CALCULATE(COUNTROWS('reporting vw_return_case_fact'), 'reporting vw_return_case_fact'[decision] = "REJECTED", 'reporting vw_return_case_fact'[refund_amount] > 0), 0)
+		formatString: #,##0
+		lineageTag: 655918e7-ac6e-4b35-a267-e924f397aee9
+
+	column order_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: a3b234ac-5ad8-4b57-8df8-d09b9425e410
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 7bbb8bc6-e1d0-4577-a201-4317eeee4cc6
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 90f5f31d-3a48-4d47-b34a-f52416a745bc
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchased_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 370df2f5-4e38-41c3-86d9-ec5052f5a45e
+		summarizeBy: none
+		sourceColumn: purchased_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: c5c89ad7-bd5f-4b4e-837d-a8e4900b29b8
+		summarizeBy: none
+		sourceColumn: delivered_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_delivery_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 01d3519e-edd7-44bb-b644-e93e142e7d32
+		summarizeBy: none
+		sourceColumn: estimated_delivery_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 7f7a1213-8489-4e81-ac97-7dc09c2b4737
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: cdb7a7c0-bc27-4992-b5c2-45785b071f57
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 56d6bd2f-8652-4114-ae8b-24c61608dd75
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_unique_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 1a030e23-0a90-4db8-aa34-c200eebe39bf
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 0dd30899-2234-456d-969d-eaa4e1e34f33
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name_en
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 44d612df-6471-4048-a8ec-af81eeca5e58
+		summarizeBy: none
+		sourceColumn: category_name_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_g
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 702f1380-1c64-4a35-bc32-61ccb0a52fc5
+		summarizeBy: none
+		sourceColumn: weight_g
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: 4e003602-8148-4593-843a-9648bd34b27e
+		summarizeBy: none
+		sourceColumn: price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: 9a8c417d-f6d8-4eb4-8b1e-605404d2aab9
+		summarizeBy: none
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_item_value
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: e2da9076-6316-430e-a436-67443a1a69e3
+		summarizeBy: none
+		sourceColumn: gross_item_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_item_key
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: c173cb6a-6b50-4f26-8a3a-2332a2737913
+		summarizeBy: none
+		sourceColumn: order_item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_month
+		dataType: dateTime
+		formatString: MMM yyyy
+		sourceProviderType: date
+		lineageTag: d0f41676-f502-4ed1-8dd9-ac415b469de5
+		summarizeBy: none
+		sourceColumn: purchase_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column purchase_month_label
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: aaae8dc5-9cfd-44e2-978c-9759dd3ad97e
+		summarizeBy: none
+		sourceColumn: purchase_month_label
+
+	partition 'reporting vw_order_item_fact' = m
+		mode: directQuery
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:55432", "returniq_demo"),
+				  #"Navigation 1" = Source{[Schema = "reporting", Item = "vw_order_item_fact"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,149 @@
+table 'reporting vw_return_financial_summary'
+	lineageTag: ec853973-83fa-434b-b9c9-e75243b181ae
+
+	column total_revenue
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: f42e8255-7b1a-456e-95ba-b121014ba080
+		summarizeBy: sum
+		sourceColumn: total_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delivered_orders
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: c1ac9611-3679-4e10-89ac-c6787a19bfeb
+		summarizeBy: sum
+		sourceColumn: delivered_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column returned_orders
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 64421da4-68b4-4f0a-89f0-a159d45ed086
+		summarizeBy: sum
+		sourceColumn: returned_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column returned_items
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: f7853aaf-f211-47cd-99c4-ace472519c8b
+		summarizeBy: sum
+		sourceColumn: returned_items
+
+		annotation SummarizationSetBy = Automatic
+
+	column return_rate_per_delivered_item
+		dataType: double
+		sourceProviderType: decimal
+		lineageTag: 0da86c8d-f65f-468d-9e1c-24617139fb10
+		summarizeBy: sum
+		sourceColumn: return_rate_per_delivered_item
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_refunds
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: d3593094-e2dc-4133-9cf0-a1c568a1bc24
+		summarizeBy: sum
+		sourceColumn: total_refunds
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reverse_logistics_cost
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: c20bb44a-4f56-4209-9d32-ca0f682c95f3
+		summarizeBy: sum
+		sourceColumn: reverse_logistics_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column inspection_cost
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: 1974d661-696e-4fd9-ac6c-de6499355ff4
+		summarizeBy: sum
+		sourceColumn: inspection_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column repair_cost
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: daea98b5-99f5-4bc8-8ec3-853c33c027c6
+		summarizeBy: sum
+		sourceColumn: repair_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recovered_value
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: 801f3a20-f006-4527-a056-4debe871991d
+		summarizeBy: sum
+		sourceColumn: recovered_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_return_loss
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: 840404b4-2c6c-4df3-a311-7a2d0e1a5306
+		summarizeBy: sum
+		sourceColumn: net_return_loss
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_refund_duration
+		dataType: double
+		lineageTag: e92ebd0b-1776-4dc0-ba7d-a2173c439f0f
+		summarizeBy: sum
+		sourceColumn: average_refund_duration
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'reporting vw_return_financial_summary' = m
+		mode: directQuery
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:55432", "returniq_demo"),
+				  #"Navigation 1" = Source{[Schema = "reporting", Item = "vw_return_financial_summary"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

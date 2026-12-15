@@ -1,0 +1,25 @@
+test_financial_arithmetic_and_refund_uniqueness (test_database.ReturnIQDatabaseTests.test_financial_arithmetic_and_refund_uniqueness) ... ok
+test_lifecycle_event_is_unique (test_database.ReturnIQDatabaseTests.test_lifecycle_event_is_unique) ... ok
+test_rejected_case_cannot_be_refunded (test_database.ReturnIQDatabaseTests.test_rejected_case_cannot_be_refunded) ... ok
+test_seed_scoring_is_repeatable (test_database.ReturnIQDatabaseTests.test_seed_scoring_is_repeatable) ... ok
+test_financial_reconciliation (test_readonly.ReadOnlyAcceptance.test_financial_reconciliation) ... ok
+test_flask_reads (test_readonly.ReadOnlyAcceptance.test_flask_reads) ... ok
+test_integrity (test_readonly.ReadOnlyAcceptance.test_integrity) ... ok
+test_preserved_counts (test_readonly.ReadOnlyAcceptance.test_preserved_counts) ... ok
+test_refund_duration_source (test_readonly.ReadOnlyAcceptance.test_refund_duration_source) ... ok
+test_report_bindings_and_bounds (test_readonly.ReadOnlyAcceptance.test_report_bindings_and_bounds) ... ok
+test_scenarios (test_readonly.ReadOnlyAcceptance.test_scenarios) ... ok
+test_staging_matches_core (test_readonly.ReadOnlyAcceptance.test_staging_matches_core) ... ok
+test_standard_navigation_only (test_readonly.ReadOnlyAcceptance.test_standard_navigation_only) ... ok
+test_closed_reset_and_invalid_requests (test_stabilization.DashboardSafety.test_closed_reset_and_invalid_requests) ... ok
+test_no_database_details_in_response (test_stabilization.DashboardSafety.test_no_database_details_in_response) ... [2026-12-14 22:43:32,590] ERROR in dashboard: Database request failed on /api/simulate/10 (None)
+ok
+test_flask_batches_views_and_lifecycle (test_stabilization.SimulationIntegration.test_flask_batches_views_and_lifecycle) ... ok
+test_insufficient_and_reset_rejection (test_stabilization.SimulationIntegration.test_insufficient_and_reset_rejection) ... ok
+test_no_partial_batch (test_stabilization.SimulationIntegration.test_no_partial_batch) ... ok
+test_selection_and_concurrency_guard (test_stabilization.SimulationIntegration.test_selection_and_concurrency_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 49.990s
+
+OK

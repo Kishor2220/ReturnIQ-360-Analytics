@@ -1,0 +1,229 @@
+table 'reporting vw_return_case_fact'
+	lineageTag: dc8e4509-79b7-437c-b03d-d3e51d25264d
+
+	measure 'Return Case Count' = COUNTROWS('reporting vw_return_case_fact')
+		formatString: 0
+		lineageTag: 6d4a6f5a-3f4b-4d45-8e8c-27856626489b
+
+	column return_case_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 91401f89-8d92-4218-945d-60bceea71344
+		summarizeBy: sum
+		sourceColumn: return_case_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column run_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: c4d13f83-6fab-4cf4-8d5d-987d45add982
+		summarizeBy: sum
+		sourceColumn: run_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 0ac309bf-bfdb-4f06-a979-b8d670604433
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0ff7ba7c-2fae-4f68-b828-155f0a8f9718
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reason_code
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 950c2ad6-4930-4a69-8a96-4e907db8b9b0
+		summarizeBy: none
+		sourceColumn: reason_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column decision
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 09175e23-2bff-461f-9aa4-edb74f7034d0
+		summarizeBy: none
+		sourceColumn: decision
+
+		annotation SummarizationSetBy = Automatic
+
+	column request_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 6c9c1439-64cb-409f-a844-2469f1c0eed7
+		summarizeBy: none
+		sourceColumn: request_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column decision_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 0e4af603-1dd6-4936-a69f-85d538fe8372
+		summarizeBy: none
+		sourceColumn: decision_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_at
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 0b456c7b-ce55-4d5a-99f5-8dd255d9b6c7
+		summarizeBy: none
+		sourceColumn: refund_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column disposition
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 218c95be-08a3-4217-b5e6-e2cd29b35f84
+		summarizeBy: none
+		sourceColumn: disposition
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_amount
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: 02b09a2b-0975-41d7-902a-51e22e0088b3
+		summarizeBy: sum
+		sourceColumn: refund_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column return_shipping_cost
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: c8cf7fc9-6e20-4e8c-9303-38c5d5d95c58
+		summarizeBy: sum
+		sourceColumn: return_shipping_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column inspection_cost
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: b9b489bd-d2cb-4290-9076-9310731731c8
+		summarizeBy: sum
+		sourceColumn: inspection_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column repair_cost
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: 48d15213-8959-4a17-bb5a-1d8a0fef8a54
+		summarizeBy: sum
+		sourceColumn: repair_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column recovery_value
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: f3100e94-071e-48fb-bd70-5784f8bf2411
+		summarizeBy: sum
+		sourceColumn: recovery_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_return_loss
+		dataType: double
+		formatString: R$ #,##0.00;[Red]-R$ #,##0.00;R$ 0.00
+		sourceProviderType: decimal
+		lineageTag: a0a7feb7-debb-422d-9343-0e037902cf87
+		summarizeBy: sum
+		sourceColumn: net_return_loss
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column seller_id
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: eb603069-bfe2-4c1b-bba4-2e15b0aa2dd3
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name_en
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 5e640c89-6cd6-43e5-a771-46c4993e2d15
+		summarizeBy: none
+		sourceColumn: category_name_en
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: cc84783c-7602-4e73-83bc-4e1fb05150c4
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_key
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: e2410b22-e0b6-40f3-9d90-f709fc8f05df
+		summarizeBy: none
+		sourceColumn: order_item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_duration_hours
+		dataType: double
+		formatString: 0.00
+		lineageTag: d024d47b-c816-4d94-9462-44d26765fb64
+		summarizeBy: average
+		sourceColumn: refund_duration_hours
+
+	partition 'reporting vw_return_case_fact' = m
+		mode: directQuery
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:55432", "returniq_demo"),
+				  #"Navigation 1" = Source{[Schema = "reporting", Item = "vw_return_case_fact"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

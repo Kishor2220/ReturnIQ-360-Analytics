@@ -1,0 +1,177 @@
+{
+  "name": "ReturnIQ 360 Carbon & Orange",
+  "dataColors": [
+    "#F97316",
+    "#FB923C",
+    "#FBBF24",
+    "#B0B0B0",
+    "#22C55E",
+    "#EF4444"
+  ],
+  "background": "#151515",
+  "foreground": "#F5F5F5",
+  "tableAccent": "#F97316",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "show": true,
+            "fontFamily": "Segoe UI",
+            "fontColor": {
+              "solid": {
+                "color": "#F5F5F5"
+              }
+            },
+            "fontSize": 15
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#242424"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F5F5F5"
+              }
+            },
+            "fontFamily": "Segoe UI",
+            "fontSize": 12
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#F5F5F5"
+              }
+            },
+            "fontSize": 12
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#F5F5F5"
+              }
+            },
+            "fontSize": 12
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#F5F5F5"
+              }
+            },
+            "fontSize": 12
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F5F5F5"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#242424"
+              }
+            },
+            "textSize": 13
+          }
+        ],
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F5F5F5"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#242424"
+              }
+            },
+            "textSize": 12
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F5F5F5"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#242424"
+              }
+            },
+            "fontSize": 12
+          }
+        ],
+        "values": [
+          {
+            "fontColorPrimary": {
+              "solid": {
+                "color": "#F5F5F5"
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": "#151515"
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": "#F5F5F5"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#242424"
+              }
+            },
+            "fontSize": 12
+          }
+        ],
+        "total": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#F5F5F5"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#242424"
+              }
+            },
+            "fontSize": 12
+          }
+        ]
+      }
+    }
+  }
+}

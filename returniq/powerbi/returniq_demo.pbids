@@ -1,0 +1,10 @@
+{
+  "version": "0.1",
+  "connections": [
+    {
+      "details": { "protocol": "postgresql", "address": { "server": "localhost", "port": "55432" }, "database": "returniq_demo" },
+      "options": {},
+      "mode": "DirectQuery"
+    }
+  ]
+}

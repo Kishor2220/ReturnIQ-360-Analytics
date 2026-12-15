@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ReturnIQ-360"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3f843272-b57a-417d-bf43-3b48591e99f1"
+  }
+}

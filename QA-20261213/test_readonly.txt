@@ -1,0 +1,14 @@
+test_financial_reconciliation (returniq.tests.test_readonly.ReadOnlyAcceptance.test_financial_reconciliation) ... ok
+test_flask_reads (returniq.tests.test_readonly.ReadOnlyAcceptance.test_flask_reads) ... ok
+test_integrity (returniq.tests.test_readonly.ReadOnlyAcceptance.test_integrity) ... ok
+test_preserved_counts (returniq.tests.test_readonly.ReadOnlyAcceptance.test_preserved_counts) ... ok
+test_refund_duration_source (returniq.tests.test_readonly.ReadOnlyAcceptance.test_refund_duration_source) ... ok
+test_report_bindings_and_bounds (returniq.tests.test_readonly.ReadOnlyAcceptance.test_report_bindings_and_bounds) ... ok
+test_scenarios (returniq.tests.test_readonly.ReadOnlyAcceptance.test_scenarios) ... ok
+test_staging_matches_core (returniq.tests.test_readonly.ReadOnlyAcceptance.test_staging_matches_core) ... ok
+test_standard_navigation_only (returniq.tests.test_readonly.ReadOnlyAcceptance.test_standard_navigation_only) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.925s
+
+OK

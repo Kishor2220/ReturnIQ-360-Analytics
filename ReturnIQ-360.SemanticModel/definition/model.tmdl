@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["reporting vw_order_item_fact","reporting vw_return_case_fact","reporting vw_return_financial_summary","reporting vw_return_reduction_scenarios"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'reporting vw_order_item_fact'
+ref table 'reporting vw_return_case_fact'
+ref table 'reporting vw_return_financial_summary'
+ref table 'reporting vw_return_reduction_scenarios'
+
+ref cultureInfo en-US
+

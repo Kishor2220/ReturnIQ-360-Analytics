@@ -1,0 +1,350 @@
+{
+  "metrics": [
+    330,
+    263,
+    67,
+    "44281.79",
+    "144692.61",
+    "234.52",
+    330,
+    0,
+    0,
+    0
+  ],
+  "summary": [
+    [
+      "13591643.70",
+      96478,
+      88,
+      263,
+      "0.00238680812059279964",
+      "44281.79",
+      "118866.22",
+      "920.50",
+      "876.00",
+      "20251.90",
+      "144692.61",
+      "9 days, 18:31:28.973384"
+    ]
+  ],
+  "items": [
+    [
+      99441,
+      112650,
+      112650,
+      1627,
+      0,
+      "13591643.70",
+      110197
+    ]
+  ],
+  "scenarios": [
+    [
+      "0.10",
+      "14469.26",
+      "130223.35"
+    ],
+    [
+      "0.20",
+      "28938.52",
+      "115754.09"
+    ]
+  ],
+  "fingerprints": {
+    "core.customers": [
+      99441,
+      "4a0b7834050bac1abec96be45711ed77"
+    ],
+    "core.geolocation": [
+      1000163,
+      "98f64fa13bf8accc2db5ab09470dc7c5"
+    ],
+    "core.order_items": [
+      112650,
+      "d9e07d2bacba35969f64edebfbbd4a1a"
+    ],
+    "core.orders": [
+      99441,
+      "4819c60b900c04d77c4fe992a22f4e8d"
+    ],
+    "core.payments": [
+      103886,
+      "23485a787289efc943e2f419a86443b2"
+    ],
+    "core.products": [
+      32951,
+      "e2bd82c5d8edcf71fc9d64cdf0b68081"
+    ],
+    "core.reviews": [
+      99224,
+      "3603d6cc25c4dcc209b25db34f3c0b78"
+    ],
+    "core.sellers": [
+      3095,
+      "d44542ff33af652518d57ec4dc617379"
+    ],
+    "raw_olist.category_translation": [
+      71,
+      "e5226a9bccd8538da2fd1611122e612b"
+    ],
+    "raw_olist.customers": [
+      99441,
+      "397a032a852e3870e06c4c616b2d15cc"
+    ],
+    "raw_olist.geolocation": [
+      1000163,
+      "770e7d681bdd0cb4f0c67d78e73f2074"
+    ],
+    "raw_olist.order_items": [
+      112650,
+      "1414951152023b09b0a397861fb4f36b"
+    ],
+    "raw_olist.orders": [
+      99441,
+      "905e8138368c541c3d048707d39ed38a"
+    ],
+    "raw_olist.payments": [
+      103886,
+      "50ea246213d39223a04134b425a2fe16"
+    ],
+    "raw_olist.products": [
+      32951,
+      "6a228d315baf9b4b91b348e85c9faf65"
+    ],
+    "raw_olist.reviews": [
+      99224,
+      "057f8a4a25dd9ad195ae7b3668c1a256"
+    ],
+    "raw_olist.sellers": [
+      3095,
+      "3dfc7ee73a91c989778b199604e10f94"
+    ],
+    "sim_returns.cost_parameters": [
+      1,
+      "8869a3d6ff88d4d091035269c26d9257"
+    ],
+    "sim_returns.return_cases": [
+      330,
+      "dd5b89159162c61506af618fde77e831"
+    ],
+    "sim_returns.return_events": [
+      2238,
+      "ee1c8d204d2fd64f8525aa0f40109b61"
+    ],
+    "sim_returns.simulation_runs": [
+      12,
+      "7330837d2e753d246acccb507814fd73"
+    ],
+    "staging.customers": [
+      99441,
+      "4a0b7834050bac1abec96be45711ed77"
+    ],
+    "staging.geolocation": [
+      1000163,
+      "98f64fa13bf8accc2db5ab09470dc7c5"
+    ],
+    "staging.order_items": [
+      112650,
+      "d9e07d2bacba35969f64edebfbbd4a1a"
+    ],
+    "staging.orders": [
+      99441,
+      "4819c60b900c04d77c4fe992a22f4e8d"
+    ],
+    "staging.payments": [
+      103886,
+      "23485a787289efc943e2f419a86443b2"
+    ],
+    "staging.products": [
+      32951,
+      "e2bd82c5d8edcf71fc9d64cdf0b68081"
+    ],
+    "staging.reviews": [
+      99224,
+      "3603d6cc25c4dcc209b25db34f3c0b78"
+    ],
+    "staging.sellers": [
+      3095,
+      "d44542ff33af652518d57ec4dc617379"
+    ]
+  },
+  "files": {
+    "ReturnIQ-360.pbip": "5e17a38d84ffe4b67c7f96a2f3bcd40056d786e25ec266af1a7c71e4f8c4bcc1",
+    "disable_demo_sql_logging.ps1": "5c4abb00879327172988bfaaf50933cc74906fb5e7cab8d12fdb8340a211429a",
+    "run_demo.ps1": "e64d285e10d9dc96ef4dce08dfb8c15207be7a0c8cf280c3c42ef2a593d2de2c",
+    "setup.ps1": "22c18da566a75d03a2978b5b5ef5e86ae51d64d7eed6c02b4390fb67ac01cd39",
+    "start.ps1": "e014227cf174d0b67ee5ba04d9b994b6a2ab8cfd300bdcdbb2da79bdf86ee164",
+    "stop.ps1": "4fbaa56905bee2b8ef797958389af482a01f7ed80fb23e53017be618372736aa",
+    "watch_sql.ps1": "54010c89350d8e5fab73d4b613b4845337914f864175ab6d6905d5aadecf054d",
+    "returniq/dashboard.py": "1c411c4b3424261437810a396eb89c4888a1cb57020107d855901b96191c588b",
+    "returniq/README.md": "2ed8437461b86bc7be4b73fad5dee7aeb4f5046075a68bc821e67eabcdcabf1c",
+    "returniq/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "returniq/powerbi/measures.dax": "50eac3ac2e547f3be8ab814f1ea70e6a1721eb253b6615444f132699eef55a65",
+    "returniq/powerbi/README.md": "b97c176c70a8d211a704c223656229522a003e3757b2a0a4aef3efb3a7e9c5b0",
+    "returniq/powerbi/relationships.md": "97972c6b0abeabbda9aed7502715dec290d7003d308836f03b059a849ac1b6a0",
+    "returniq/powerbi/returniq360-carbon-orange-theme.json": "c3beab21bb47979ff9cdd5daec0b36e5fcf7fafa4a7ba7c8dc66c4ea4c8f6888",
+    "returniq/powerbi/returniq_demo.pbids": "4152482c396a72376c38485d5a29ff1ab70954c469fbe7e70c2d0979abb094b2",
+    "returniq/scripts/audit_report.py": "d049d7edeb4f3ce6c2e7c718d077c8602d2a4160e9dcf279b328397f09045ad7",
+    "returniq/scripts/import_olist.py": "b3240b1334007d4f3b65a2524077470339d28f7733ee4db1b55cf9cfeeafc793",
+    "returniq/scripts/package_final.py": "bda2fa7b8b8f6211b5c09474c65b2a497ddbca6af47c2587df5950c022a86b73",
+    "returniq/scripts/simulate_returns.py": "c5ebc0314daa2412eaeab7e95df71e49ca5104bdbc1f520d916999ec8b525998",
+    "returniq/scripts/validate_readonly.py": "e9b2e926658fe115472f7d91aeb2ee06e7d4c1ba0c75ded47b38babce6942e11",
+    "returniq/scripts/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "returniq/sql/001_olist_returns.sql": "796e042b537a35e0501590d3d1f49c0412833cc8be4689016cf129a822b4679c",
+    "returniq/sql/002_powerbi_views.sql": "dc4883edf3afc438bb1d3a590774931b667a5554de756388fc664abdfba6b9dd",
+    "returniq/sql/003_powerbi_role.sql": "cfa04b236025051fb862801f7c575221a7201a47e9004f7b98263de4ea1da5a8",
+    "returniq/sql/004_refund_duration_view.sql": "eddad13811ce8e08d7905d7a2d0c25b860aebc3d04fbff5d5e871abc2a8a93cd",
+    "returniq/sql/proof_queries.sql": "b2b73ad7f60a0545fb5273bf0620f0a74dd849ddc24e69468e546a1bc0b8e759",
+    "returniq/tests/test_database.py": "8f97e750db6d411d2800314ec7ff8409d7586c2e52ded55930e4a4a5d75db368",
+    "returniq/tests/test_readonly.py": "4960433ce787bf95acb3fa65c14e8ccf68c7a7bed2724d065fe16a6bd1c58585",
+    "ReturnIQ-360.Report/.platform": "aa78839e9a2a007a40dc20ed0a9b8b7b8add2d89b82004b26c997774392428c9",
+    "ReturnIQ-360.Report/definition.pbir": "8ef87631145c95db6c58d1ecc4214aa9d52729c3a12e2f5b1d096a13500f1b4b",
+    "ReturnIQ-360.Report/definition/report.json": "89e5160b7d7ce15ce33d58476aec2ad80c08f083c5b8c0cc6c96a1a89d9bc827",
+    "ReturnIQ-360.Report/definition/version.json": "c8bdd966a85f1eaab4312d2096b6d7b508243e4d7bc5a4d25af3cfcb1056a4e7",
+    "ReturnIQ-360.Report/definition/pages/pages.json": "d8e6aabbd93cd6dde34a035302f5d22f51d17db807b9785657dc8bfeaf67109c",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/page.json": "ca2af84be620ffad46c2ef280f0d96d7fca72e2eb475826cded10624ffd1b95e",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/6d5de94394d53b1f9168/visual.json": "75cdd46149eb11c401fab0437bf7bf344afda137e942d1a6ea03b67fc5d64f74",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/83ba60c94772a8b481e4/visual.json": "5cff2dc252ea00900da72f19905eecfb765c7c352cf310a7138c81b53fdc7fb7",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/a0e00000000000000001/visual.json": "3a0bd4d58f4d5b9aac6139f6cfbc17d6b3423e53b20de1e57343499d420d320a",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/a0e00000000000000002/visual.json": "a8be4358eebd17924f933ca79ab3183518fdadb08b0c5fc132380a4e5be77629",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/a0e00000000000000003/visual.json": "c397c2a6528fb5b87a4efa955dfdc0e43253343ac75e88c284e8125750768964",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/a0e00000000000000004/visual.json": "c5f0b556b7c3fa379aba76640549c6d92c1c7cd6e17a2b9a8759340c1246ff5b",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/a0e00000000000000005/visual.json": "67a1b82f062dfe0fbdce50035b6ca9ed35d07867202b879d661d6ebd22b9b1d7",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/b0e00000000000000000/visual.json": "2c45ddd7925a28784127105305618658824217262956e849bcdd15057ad1fd18",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/b0e00000000000000001/visual.json": "691d52f1ee7c3a3176ca54dc5a78dac5ae8d94654328bbba380c4ee4e7bf6d9c",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/b0e00000000000000002/visual.json": "bca2c7675b933de4417f2ae4672dd83e1141fe45cd2706533914901f9c5fe137",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/b0e00000000000000003/visual.json": "d1c00f865636cd90e829bf61f042040edb66629514216ada52ec4d092fdeea9b",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/b0e00000000000000004/visual.json": "c3da68a9cf6253d7edb4fb90069ea2abe353e8d2f35128d41a2389111ec40d94",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/b0e00000000000000005/visual.json": "676c58d76e6d4bdeb19c7baf3bb7f4ff19f31dbc08c48cfb04a867dd7e1846c4",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/d366d86cb9218db66de5/visual.json": "8c7b076defb364277f80db15876dbc4389a692080f0cd4b173a71cb60c14ebad",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/e1000000000000000001/visual.json": "f9868c03a2286f1b57710320f5551816a2959750074dc46d5d31c7dab68b7199",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/e7888f6900df697b54d0/visual.json": "a82319f56e200f1efdfa2648f0d20481442a43b1de23eebf0037ab26855a7bd3",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/execa1b2c3d4e5f60718/visual.json": "4021c76158b50ff9c47cc9ae9f8ebd98808cb42c895de2f41d9caba47fdb7716",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/execb1c2d3e4f5061728/visual.json": "9b1f8818626b4b0a08f6aa29bd727ea225a106c5c4641066c2d5e17d9d187c00",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/execc1d2e3f405162738/visual.json": "a9faa10953fd9ad9e43d876e78d03b4b2e98c539f0162c986718b21b5a2a2fe6",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/execd1e2f30415263748/visual.json": "2bed612a64e523544fc92e4623ec5a5aef3c024e6c35977de7f789aea4d9c6b6",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/exece1f2031425364758/visual.json": "b7308b7209a6e6b402f7c43658c8cc5fe5b90b73b4fa7df55e04364a08785e48",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/execslicer000000000001/visual.json": "934ad6783c7ca89fc12fbdd82ae1c1aae002e72b2bf1590af5d93964f4cc9c05",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/execslicer000000000002/visual.json": "931239906f5ec5b0f5846f15abecf372a8e8cd4a6a21c74f647b345ccbf7d87c",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/execslicer000000000003/visual.json": "50f5e420f025d47b785f3acb306bb958703ccd086ff3f567d5c491aeb371f71e",
+    "ReturnIQ-360.Report/definition/pages/1bf3e44d41f442dc14fd/visuals/fb1d795f1473b156c887/visual.json": "31c9b4408df73d86f45fe3043c68320fb120c5a613106d21c27e8ddf4aea30da",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/page.json": "a667694a586accb530bb20a7e72fb684da4a36470e1fb7c5693a78ba17ab6f84",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/a1b2c3d4e5f607182930/visual.json": "b967f971fda066fc2de3f775b362b2afb50107c71d5abc873597037699e6f805",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/ca100000000000000001/visual.json": "f4a4613399df46e1e67da63d09c743de580ade7372d3ad17473acfc63ec5be28",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/ca100000000000000002/visual.json": "89d79c2b14b0197746269289c071ea9173e71f59f7f3947155a08ab041ef2912",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/ca100000000000000003/visual.json": "e4f0e28b6ab38fd94e36dad9639688a6a3e0ccce168cceef530a9d6a84ffd075",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/ca100000000000000004/visual.json": "044d10b4e74fe22b77530c9351b39a3757b9459f80d719268b00419b7a1f822f",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/ca100000000000000005/visual.json": "853882f3c8c1550e3de61b23d87344a66f46bf704f2559e92b62e004d082e026",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/ca100000000000000006/visual.json": "064d4512eb1a16afdade5b49c886271206c507d7e297e6c3db3572b25cd281b6",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/ca100000000000000007/visual.json": "a322621a2c9dc66811679c178da3e5be2021bfdfddf7d0508a276deee20c9a49",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/ca100000000000000008/visual.json": "d823a4b9b54616e146750a8cf5385d1f9d9ec5a87e3a2e22c9f294ac8ea1097b",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/ca100000000000000009/visual.json": "77b060e37e1c04ba395fad1fa5c9ed9004d16a106bfbdc3295f8ce2136dd9a5d",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/ca100000000000000010/visual.json": "0ab825a499d294f28123c7978e9134aac9d183ff0d1f401c12be5135c6041692",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/ca100000000000000011/visual.json": "0ff41a4058814fbf482a3d62c308377e87fecbc81fe85a1895f68c962a67eddf",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/ca100000000000000012/visual.json": "623431b70792bcdf3786fd5cce68d8084a2007432c3ab7f33f22edde00e8334f",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/ca100000000000000013/visual.json": "0da7b39e692cf5b5fd28c546e147b44612cfb4e46fcf4d24455ad46c8721c976",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/ca100000000000000019/visual.json": "5643b24d675f1f7429f542ebd162b3196cea1080a428da5c647dae80256dbcb7",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/e2000000000000000002/visual.json": "2a28a5eef53702bf3ff1646d0a9457267046242c38917de9873ad68ce567058c",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/riskapproved000000002/visual.json": "ce70e0cd70db873d541d9aae610acf89d7debf223490d0798f60cb50e52abf0f",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/riskreasons0000000004/visual.json": "3409111d90dcd24f316c95a4380cbebf389f14546117313b46a7c639bd9e126f",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/riskrejected000000003/visual.json": "42f027131ab51887b1925bdd9c834a265e312d866308368a78ad363c7a01f13a",
+    "ReturnIQ-360.Report/definition/pages/2a4c8e1f0b3d5a7c9e01/visuals/riskrequested000000001/visual.json": "68b8674580d79a5f0d5af491182986d81dd3ab96c1c9efe82a8c81f2b9cf1a2c",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/page.json": "b503482b223dd0267c7380e16289e0c905afa49a8e9332bace0a7c4d3705a820",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/b2c3d4e5f60718293041/visual.json": "212909f95b8e3b65ac11f71d8f05d22560025453bfef7c2e4caa9984f178d2c9",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/ca200000000000000001/visual.json": "3636f0f05cdbcf47781029cd87af7ac18aaa2999886da5ccd2316f50d054337e",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/ca200000000000000002/visual.json": "5fba490f2e1bd87a7ff63dc760868ba80812de8b8886530757f4aa443fbd94a4",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/ca200000000000000003/visual.json": "5fd8a0870c154c2a1804e4e35bfa0466175e7ed7e1cad7f2e9f45dcf1866bc31",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/ca200000000000000004/visual.json": "ce52a49ec5f0803d46c1d79527476a8a471c70d0b21e013059b8bb85578ec4d5",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/ca200000000000000005/visual.json": "fe539d874979011c6cc4c05d575108b3d09e72cad81f702db6e3086c6a4cfd14",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/ca200000000000000006/visual.json": "5d88dde98ca0c476f3d14cf845f78f44583041fcfea0f0f0fd1cfc1ad794871a",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/ca200000000000000007/visual.json": "d50cfc49632f7d5b6ce6767d022991ec6213cc96d483439900eee7c0073f6a6f",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/ca200000000000000008/visual.json": "492c79395da27547fe20baccbf1fb70ef2c0be5c3404fdc0a5447374cb5b4a16",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/ca200000000000000009/visual.json": "75a0ac89d61572b7f4ec06d0ac4113c15b9a72dd1e8ddbe8a670a8f98fd873bd",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/ca200000000000000010/visual.json": "5fc26e0b29d7471d30579930eceb002b7634b64261b5262a6875dfd55636ab04",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/ca200000000000000011/visual.json": "741a4284f507f3cfa26fc61d189ab5f2e54520df9b64529cd505db01981a8280",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/ca200000000000000012/visual.json": "eaea81d2a4ad16a9c6d44d67348b5a0c569fe841ecd436e6cc3b7540898a0d82",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/ca200000000000000013/visual.json": "c786677b6aa85353d188a62de1a09a05b4b3e8530ef73bab4b4d2b85ea32f1a6",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/ca200000000000000021/visual.json": "ebf9296cd81e6af4b09a855ecff90d5eb69f64759928152a2042716145d8d7cc",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/e3000000000000000003/visual.json": "bcb8721a8e7bb1cbd27d8f259bed06a8dea2b97887507cf979434919c99d87d7",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/finalcost0/visual.json": "cfa8a6ecbcb98ab127e9c723634cc9ec999b4002cfca9a0c8070ff70f10433a6",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/finalcost1/visual.json": "20b79792ec00b920276aa279c58b6fd14fe613569d9ac0cec95780e23cf88bef",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/finalcost2/visual.json": "ff4b91c133503e0046ce0219c3f5e1df3b3289829a65e11ee413852b5ed2ea1c",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/finalcost3/visual.json": "3bbe8dbdb2658d7886e3935b1eb8e5e10efb05a5fb288a700fc444f4e0a95c49",
+    "ReturnIQ-360.Report/definition/pages/3b5d9f2a1c4e6b8d0f12/visuals/finalcost4/visual.json": "9912b000fb8151bbb485028f82f0e598cba3daf14a263d234ec42bfff6437d46",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/page.json": "3e024dbc36d8418ac5c6ef5afa014e24b61779f9319ff8de69a4476fcc7dbe0f",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/c3d4e5f6071829304152/visual.json": "d81072dc34428231bc06d0c32ac71e19417868d132bc63f7bbe04f6f5481b901",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000001/visual.json": "04b9a8dcad00cc744fb6308973b48918acac9a6d59e0c9a82b5503113fcb71ec",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000002/visual.json": "09ac24441756cebcc546c337b46cddfd1080f33b92f0ec1b108e8223a8052197",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000003/visual.json": "13359fc057f48bc8d87697c610bdeefb6324afafc0bb368d7ce78b178217608f",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000004/visual.json": "3eb05963265ddea674d534bc2dc3137dd74de5bea495cef7a62937f36a7b2a5a",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000005/visual.json": "4ba3d971ce435e63d35b77fff65972c9a50055ec321ed2b2f7e65e0d5ae272c3",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000006/visual.json": "1d9ca9100f14778c9b4a2be2404d05ddf34dfd20c76f0b9dcae82c4711a77bee",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000007/visual.json": "7d6fb91ded522b180d6e64044ddb728ba95d4cfabfe261a5abedc8fd368d8c89",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000008/visual.json": "d6dc292d2ce4062307b57e74026942d97d9ecd4ed5526541a773fa0ced58f450",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000009/visual.json": "150b6dde21ecd4f176b8be4bd94d9feb327ec01e396ef81b13d5695d0abc4ac9",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000010/visual.json": "c71da84f6eb8b51c4c31d616c35f1824fbd0e70171110349e5b34635024e14d1",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000011/visual.json": "8dce68a1bfd1c33d494180302607c9bbba87b7bc3e81155a564eca22ee2e7d93",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000012/visual.json": "0371eb26411f07d0f4eefbf925a9685ce11e6674985ec1fe8cae6514745b59a9",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000013/visual.json": "70b021d6a113c1881ecb90460b244a55e04f3fc104145a59cffc7bdd7cdb57b8",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000017/visual.json": "a7d91853457ab7075347549a5937efe0c0db59dbc49d72be6d721a680c5b8a74",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/ca300000000000000019/visual.json": "726785e75fba5c2ed5e067092de4268d4ce0f1e5e3b9724314039ca01468044b",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/e4000000000000000004/visual.json": "2ade8ae2445a01fe2e7990cf909e5f2454c0538d05a07c02a7480c7eb53f99c0",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/finalliferecovery/visual.json": "83d36f9fdc553b201bfe5df4c6cee1be233db9dfdb81a5e53a145b8716bf9d28",
+    "ReturnIQ-360.Report/definition/pages/4c6e0a3b2d5f7c9e1a23/visuals/finalliferefunded/visual.json": "da3e9d8f935aff08277105c9f923434b0227d6eadf6eea36b25342d8124f57af",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/page.json": "e612082029f0b5de256333145742c90a1342731551947beea1fd5cf4a886288a",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/ca400000000000000001/visual.json": "24bdfd6ed4af3e5958b3af0ed74e0ebb996468d26937c113786eadefa3dc9497",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/ca400000000000000002/visual.json": "97940c147eea484419e9a26f0fa1bd089c96b9c9e35ffec35c1c3fcb9099699d",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/ca400000000000000003/visual.json": "b386f78d681dee88cfbc3244b68eee35a5d8e19f02e6278e77bc7f433ba4e050",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/ca400000000000000004/visual.json": "edca4fe7f2949a2c243d65910e781bd12522e08a3272baaba12a368fcf401bcf",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/ca400000000000000005/visual.json": "bccacd29a1b2167095157bf47f9b2425e57afe13180c4ca5f99203942855bf11",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/ca400000000000000006/visual.json": "33549fcb5c650aa5d07e7285673aa6fa8cd259f8262cb48abedac1347de67626",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/ca400000000000000007/visual.json": "3835780b6253f61fd8d28372ae39dc23eba5d9881a419255519eb3e67cac5d08",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/ca400000000000000008/visual.json": "2611c9549fee2bc1d6b7e36fa23fac8a6d932c9053c6c722ed7eb470d03ffa77",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/ca400000000000000009/visual.json": "261a7260e0b84e5202ca92be81e813bd01767607bf33899359bea8c0acc3a45c",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/ca400000000000000010/visual.json": "18ba3dea125cc09ac038580ab00ea8d270465415c99849c7733182761bba4947",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/ca400000000000000011/visual.json": "12eea72f9af1622c48d2ce7e943d2cc30006bfe6963dbed7f786ada086fc6cf7",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/ca400000000000000012/visual.json": "0891a8ce9ab4df7558b51148262acf09e14d244715de3eb2015b50b62ab8a930",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/ca400000000000000013/visual.json": "95f5d2ef9244da50f9a9324f20b595b1b3b8cb22a6ae9bec408ab9d5817980b1",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/d4e5f607182930415263/visual.json": "c2da5f3f1ef369fd5203c3813abce4cb04f3c4270ab91e5d52d3065f5a50cfea",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/e5000000000000000005/visual.json": "bf4d4e66fef5a1653dc90251f42525500743c123b890b0d878a512c568075594",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/f7000000000000000007/visual.json": "415264ebe715c0f76b3a1ac87099a97b644594f372921670b4127d7b48e42464",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/finalremaining/visual.json": "ec1fa2b31c4ac93ebe3d467dc168b36bb4732562207e1b2673c294ac1917921d",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/finalsavings/visual.json": "7316fbe9d9b19206ad703aaf00c95510ccf669743402f77f7847100bbb3426e7",
+    "ReturnIQ-360.Report/definition/pages/5d7f1b4c3e6a8d0f2b34/visuals/finalselected/visual.json": "9b063d611663c24190df416a264990a259d15964394a51797d18a9e930840421",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/page.json": "621a9a7010975b027702d6a628c6d5188574d2aaacfbb52d63d87a755aae3ef1",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/ca500000000000000001/visual.json": "03bb4655f58db59ae068ab4af0f7701e4b28d6c209d6775737f50cd8b5462109",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/ca500000000000000002/visual.json": "bede7aac44c054c74aaff1ec8c46c85e2a43df4131ee8aac3c4439166ce52904",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/ca500000000000000003/visual.json": "aa97e3836a08589fefd50d56b0317d45e977395fce61f4da8eb56e6fc10f5a90",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/ca500000000000000004/visual.json": "9ec936f30c7d94595f54b21b94308dbcb5a5aeb3b084e0e605cef3dc98d865f2",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/ca500000000000000005/visual.json": "bc452e7190a7c4a3e047c05ffa472589b402f276fda0d6ebb1807cba5b59415c",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/ca500000000000000006/visual.json": "d8aadb7344fb8466907459322d4fcef18a370381b16323d0923599c39d2da3e2",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/ca500000000000000007/visual.json": "4ca7fec18ea9973cde487d74ee6accf8912f5d53a5ae5e9a9611cb93398079f9",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/ca500000000000000008/visual.json": "e33926e81520ecd88ff3f62e56edcdeb30c778bc3524a4346b202b4127070630",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/ca500000000000000009/visual.json": "d38b0e9a893e352bdcc03b1687e4e5e849c6216ba6dc4d94b125e832e52a95e1",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/ca500000000000000010/visual.json": "493be68f631e6dcfe9e54ac164a01469ff456f04019e274d00ff3b521bbc1b75",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/ca500000000000000011/visual.json": "77f680107e35d8d2c61b2a87fb039fe565328fe87181e1f4a713cd9ca071097f",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/ca500000000000000012/visual.json": "d5c9bdf5b5b50ba4dc075a86c891cb42d82153bdd0d7d10f85e2ae1f54de0810",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/ca500000000000000019/visual.json": "3fac332d69e5f157e3b1c15bcdfc363174a7367d5f97fd0484db9d1dcb25cbd8",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/e5f60718293041526374/visual.json": "0361068982f30cb6529a861d3f6d9576a2ac339b9683071abfa3e943039e0c08",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/e6000000000000000006/visual.json": "45d55124500c8b11b0f21e88f312eb95a194788ff74d097e7b6c7a5dbe46fd30",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/finalcases/visual.json": "db0d47609cedefa5b97dc96fd4a98152acee154afc154f4cf238c8e94d666933",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/finaldelivery/visual.json": "d6ea6d67439b8055f7f01093784afb90a99236980830923d7765e44bc5cd90e5",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/finaldupes/visual.json": "605dbb4f4b86f51a68dfc49d1dd6cd3067d174503b627135079e575e7bd52e2c",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/finalmissing/visual.json": "0daf44f6b68906932e8886aded62db19f314d26886923e0fc3f0feeb7983a690",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/finalreconcile/visual.json": "f0fcc93d97d47e8ae5a40cc2e7eb43dd4bdc4fd3d570d32a3f214e1ce7970cd7",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/finalrefund/visual.json": "53907a4f02c18066b05dd7a0a16f979ea8ebd2536267fc0dccf50f71ba1ca568",
+    "ReturnIQ-360.Report/definition/pages/6e8a2c5d4f7b9e1a3c45/visuals/finalrejected/visual.json": "85d64fab386ee1ee80246b2ca2af56ffbf1f11a1d54fc5088d5bf3f1be3aa831",
+    "ReturnIQ-360.Report/StaticResources/SharedResources/BaseThemes/ReturnIQ360-carbon-orange.json": "182c011f048a0020d9142d6539e9db54b63af6743edd7733f316c051d5848ddf",
+    "ReturnIQ-360.SemanticModel/.platform": "b65d205dff023fa0ff48f3dbc2ca8026a96da4f46248dd5f7789680dba4d7b37",
+    "ReturnIQ-360.SemanticModel/definition.pbism": "ed99ec078efd2ff27fc1c65cc97902138d7d3c438acdb7770ae37dc71c7f06c8",
+    "ReturnIQ-360.SemanticModel/diagramLayout.json": "e764d9322f09a74b5d6f033e65213be100f7e5d0b526d7b1f27a50afe04ff1c3",
+    "ReturnIQ-360.SemanticModel/definition/database.tmdl": "822c914b643bca32bb20abd8a762df8204a1b9ef02acc2bc7348727f6699cb96",
+    "ReturnIQ-360.SemanticModel/definition/model.tmdl": "d15dc6c12d11bf020bd2e8775f253e201bac9d25c3662bad002f2bce67cf4e0d",
+    "ReturnIQ-360.SemanticModel/definition/relationships.tmdl": "05c5ebd0755cddb8a4a79e8ad27c1b8265414294c893ff2ffaab64f02f5139a9",
+    "ReturnIQ-360.SemanticModel/definition/cultures/en-US.tmdl": "1109e38ebc2a662c6ac3926717b17f040c1ee6812d0a3de88d781cdfac626d19",
+    "ReturnIQ-360.SemanticModel/definition/tables/reporting vw_order_item_fact.tmdl": "2786aefdb9f2f8e8fafb15449ff78aacb41db5dd13f80874f7ce03c6dd42f291",
+    "ReturnIQ-360.SemanticModel/definition/tables/reporting vw_return_case_fact.tmdl": "96f626880e15460df6c8b8fd70c9d4c49ff4df461d145fe7b26d3d53f8cc18a3",
+    "ReturnIQ-360.SemanticModel/definition/tables/reporting vw_return_financial_summary.tmdl": "e6e6a292d13e75c0a57ab85e000aaca05a8ab6283506af3c63d76a568771a42f",
+    "ReturnIQ-360.SemanticModel/definition/tables/reporting vw_return_reduction_scenarios.tmdl": "39f222da42929e2e72e28272e19336abc0d669dd4489ac62c370805d776199ba"
+  }
+}

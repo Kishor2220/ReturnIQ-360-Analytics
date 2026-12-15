@@ -1,0 +1,4 @@
+relationship 5d7fc8aa-4c42-2206-702e-6516ac3f530e
+	fromColumn: 'reporting vw_return_case_fact'.order_item_key
+	toColumn: 'reporting vw_order_item_fact'.order_item_key
+

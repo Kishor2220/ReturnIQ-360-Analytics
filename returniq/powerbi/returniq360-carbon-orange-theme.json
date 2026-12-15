@@ -1,0 +1,22 @@
+{
+  "name": "ReturnIQ 360 Carbon & Orange",
+  "dataColors": ["#F97316", "#FB923C", "#22C55E", "#EF4444", "#FBBF24", "#B0B0B0"],
+  "background": "#151515",
+  "foreground": "#F5F5F5",
+  "tableAccent": "#F97316",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [{"show": true, "fontFamily": "Segoe UI", "fontColor": {"solid": {"color": "#F5F5F5"}}, "fontSize": 15}],
+        "background": [{"show": true, "color": {"solid": {"color": "#242424"}}, "transparency": 0}],
+        "labels": [{"color": {"solid": {"color": "#F5F5F5"}}, "fontFamily": "Segoe UI", "fontSize": 11}],
+        "categoryAxis": [{"labelColor": {"solid": {"color": "#B0B0B0"}}}],
+        "valueAxis": [{"labelColor": {"solid": {"color": "#B0B0B0"}}}]
+      },
+      "cardVisual": {
+        "labels": [{"color": {"solid": {"color": "#F5F5F5"}}, "fontSize": 14}],
+        "calloutValue": [{"color": {"solid": {"color": "#F97316"}}, "fontSize": 32}]
+      }
+    }
+  }
+}

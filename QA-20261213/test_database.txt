@@ -1,0 +1,9 @@
+test_financial_arithmetic_and_refund_uniqueness (returniq.tests.test_database.ReturnIQDatabaseTests.test_financial_arithmetic_and_refund_uniqueness) ... ok
+test_lifecycle_event_is_unique (returniq.tests.test_database.ReturnIQDatabaseTests.test_lifecycle_event_is_unique) ... ok
+test_rejected_case_cannot_be_refunded (returniq.tests.test_database.ReturnIQDatabaseTests.test_rejected_case_cannot_be_refunded) ... ok
+test_seed_scoring_is_repeatable (returniq.tests.test_database.ReturnIQDatabaseTests.test_seed_scoring_is_repeatable) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.488s
+
+OK

@@ -1,0 +1,30 @@
+table 'reporting vw_return_reduction_scenarios'
+	lineageTag: a3fa891d-7108-4fe7-b0df-2d334df3e82a
+
+	column reduction_rate
+		dataType: double
+		formatString: 0%
+		sourceProviderType: decimal
+		lineageTag: d4664b5e-820d-4a3f-8d7c-998605c6ea9d
+		summarizeBy: none
+		sourceColumn: reduction_rate
+
+	column reduction_label
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: ca256466-e5ca-4824-91a2-bd871041682d
+		summarizeBy: none
+		sourceColumn: reduction_label
+		sortByColumn: reduction_rate
+
+	partition 'reporting vw_return_reduction_scenarios' = m
+		mode: directQuery
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost:55432", "returniq_demo"),
+				  #"Navigation 1" = Source{[Schema = "reporting", Item = "vw_return_reduction_scenarios"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+
