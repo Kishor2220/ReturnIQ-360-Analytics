@@ -260,9 +260,10 @@ if __name__ == '__main__':
     from logging.handlers import RotatingFileHandler
     from pathlib import Path
 
-    log_dir = Path(__file__).resolve().parents[1] / 'logs'
-    log_dir.mkdir(exist_ok=True)
-    handler = RotatingFileHandler(log_dir / 'dashboard.log', maxBytes=500000,
+    log_path = Path(os.getenv('RETURNIQ_LOG_FILE') or
+                    Path(__file__).resolve().parents[1] / 'logs' / 'dashboard.log')
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    handler = RotatingFileHandler(log_path, maxBytes=500000,
                                   backupCount=2, encoding='utf-8', delay=True)
     handler.setFormatter(Formatter('%(asctime)s %(levelname)s %(message)s'))
     app.logger.addHandler(handler)

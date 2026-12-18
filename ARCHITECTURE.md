@@ -16,4 +16,4 @@ The historical item view has one row per item. Customer state and purchase month
 
 ## Operation
 
-The live cluster stays under data/postgresql. The desktop role can read reporting views. The simulator uses a separate write-capable local connection. Use DATABASE_URL for a private connection override. Runtime messages go to logs/dashboard.log when started by the project script. A failed or timed-out response should be investigated with the latest run query before retrying.
+The project-owned cluster stays under data/postgresql and listens on loopback. First startup restores the private archive into an isolated temporary database, verifies expected baseline counts, and only then renames it to returniq_demo. Subsequent startup verifies the existing records and reapplies only idempotent reporting/role setup; it never reimports or restores over existing data. The desktop role can read reporting views. The simulator uses a separate write-capable local connection. Runtime messages go to logs/portable-dashboard.log when started by the project script. A failed or timed-out response should be investigated with the latest run query before retrying.

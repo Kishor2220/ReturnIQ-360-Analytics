@@ -14,13 +14,18 @@ class ReadOnlyAcceptance(unittest.TestCase):
     def query(self,sql):
         with self.conn.cursor() as q:q.execute(sql);return q.fetchall()
     def test_preserved_counts(self):
-        items, cases, requested, reported = self.query("""
-            SELECT (SELECT count(*) FROM core.order_items),
+        orders, items, cases, events, requested, reported = self.query("""
+            SELECT (SELECT count(*) FROM core.orders),
+                   (SELECT count(*) FROM core.order_items),
                    (SELECT count(*) FROM sim_returns.return_cases),
+                   (SELECT count(*) FROM sim_returns.return_events),
                    (SELECT coalesce(sum(requested_events),0) FROM sim_returns.simulation_runs),
                    (SELECT count(*) FROM reporting.vw_return_case_fact)
         """)[0]
+        self.assertEqual(orders,99441)
         self.assertEqual(items,112650)
+        self.assertEqual(cases,330)
+        self.assertEqual(events,2238)
         self.assertEqual(cases,requested)
         self.assertEqual(cases,reported)
     def test_financial_reconciliation(self):

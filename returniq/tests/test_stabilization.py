@@ -276,6 +276,17 @@ class SimulationIntegration(unittest.TestCase):
         self.cur.execute(sql)
         return self.cur.fetchone()
 
+    def simulation_counts(self):
+        return self.one("""
+            SELECT (SELECT count(*) FROM sim_returns.simulation_runs),
+                   (SELECT count(*) FROM sim_returns.return_cases),
+                   (SELECT count(*) FROM sim_returns.return_events)
+        """)
+
+    def expected_database_identity(self):
+        url = urlparse(os.environ['DATABASE_URL'])
+        return (self.conn.info.dbname, self.conn.info.user, '127.0.0.1', url.port)
+
     def historical_fingerprint(self, table):
         allowed = {'core.orders', 'core.order_items', 'raw_olist.orders', 'raw_olist.order_items'}
         if table not in allowed:
@@ -286,9 +297,10 @@ class SimulationIntegration(unittest.TestCase):
 
     def test_reset_rejects_non_demo_database(self):
         before = self.one('SELECT count(*) FROM sim_returns.return_cases')[0]
+        runs, _, events = self.simulation_counts()
         with patch.dict(os.environ, RETURNIQ_ALLOW_RESET='1'):
             with self.assertRaises(engine.SimulationError):
-                engine.reset(self.cur, 'RESET', {'runs': 15, 'cases': before, 'events': 2424})
+                engine.reset(self.cur, 'RESET', {'runs': runs, 'cases': before, 'events': events})
         self.assertEqual(self.one('SELECT count(*) FROM sim_returns.return_cases')[0], before)
 
     def test_reset_rolls_back_when_transaction_fails(self):
@@ -302,7 +314,7 @@ class SimulationIntegration(unittest.TestCase):
             cur.execute("SELECT current_database(), host(inet_server_addr()), inet_server_port()")
             database, address, port = cur.fetchone()
             self.assertTrue(database.startswith('returniq_verify_'))
-            self.assertEqual((address, port), ('127.0.0.1', 55432))
+            self.assertEqual((address, port), ('127.0.0.1', urlparse(os.environ['DATABASE_URL']).port))
 
         def fail_after_reset(cur, confirmation, expected_counts):
             engine.reset(cur, confirmation, expected_counts)
@@ -327,7 +339,7 @@ class SimulationIntegration(unittest.TestCase):
 
         def verify_isolated_target(cur):
             cur.execute("SELECT current_database(), current_user, host(inet_server_addr()), inet_server_port()")
-            self.assertEqual(cur.fetchone(), (self.conn.info.dbname, '32kis', '127.0.0.1', 55432))
+            self.assertEqual(cur.fetchone(), self.expected_database_identity())
             self.assertTrue(self.conn.info.dbname.startswith('returniq_verify_'))
 
         def execute_in_rollback_transaction(url, operation, *args):
@@ -365,7 +377,7 @@ class SimulationIntegration(unittest.TestCase):
             csrf = csrf_token(api)
             before = api.get('/api/metrics').get_json()
             self.assertEqual((before['simulated_runs'], before['simulated_cases'], before['simulated_events']),
-                             (15, 360, 2424))
+                             self.simulation_counts())
             response = api.post('/api/reset', json={
                 'confirmation': 'RESET',
                 'expected_counts': {
@@ -375,13 +387,21 @@ class SimulationIntegration(unittest.TestCase):
                 },
             }, headers=request_headers(csrf))
             self.assertEqual(response.status_code, 200, response.data)
-            self.assertIn(b'deleted 360 cases, 15 runs, and 2424 lifecycle events', response.data)
+            self.assertIn(
+                f"deleted {before['simulated_cases']} cases, {before['simulated_runs']} runs, "
+                f"and {before['simulated_events']} lifecycle events".encode(),
+                response.data,
+            )
             self.assertEqual(self.one('SELECT count(*) FROM sim_returns.simulation_runs')[0], 0)
             self.assertEqual(self.one('SELECT count(*) FROM sim_returns.return_cases')[0], 0)
             self.assertEqual(self.one('SELECT count(*) FROM sim_returns.return_events')[0], 0)
             duplicate = api.post('/api/reset', json={
                 'confirmation': 'RESET',
-                'expected_counts': {'runs': 15, 'cases': 360, 'events': 2424},
+                'expected_counts': {
+                    'runs': before['simulated_runs'],
+                    'cases': before['simulated_cases'],
+                    'events': before['simulated_events'],
+                },
             }, headers=request_headers(csrf))
             self.assertEqual(duplicate.status_code, 409)
             self.assertEqual(len(reset_calls), 1)
@@ -404,9 +424,10 @@ class SimulationIntegration(unittest.TestCase):
             with api.session_transaction() as state:
                 state['reset_token'] = reset_token
             api.set_cookie('returniq_reset', reset_token, path='/api/reset')
+            runs, cases, events = self.simulation_counts()
             response = api.post('/api/reset', json={
                 'confirmation': 'RESET',
-                'expected_counts': {'runs': 15, 'cases': 360, 'events': 2424},
+                'expected_counts': {'runs': runs, 'cases': cases, 'events': events},
             }, headers=request_headers(csrf))
             self.assertEqual(response.status_code, 503)
             self.assertNotIn(b'private database detail', response.data)
@@ -417,8 +438,9 @@ class SimulationIntegration(unittest.TestCase):
         self.addCleanup(other.close)
         with patch.dict(os.environ, RETURNIQ_ALLOW_RESET='1'), \
              patch.object(engine, 'verify_reset_target', return_value=None):
+            runs, cases, events = self.simulation_counts()
             with other.cursor() as cur, self.assertRaises(engine.SimulationError):
-                engine.reset(cur, 'RESET', {'runs': 15, 'cases': 360, 'events': 2424})
+                engine.reset(cur, 'RESET', {'runs': runs, 'cases': cases, 'events': events})
             other.rollback()
 
     def test_selection_and_concurrency_guard(self):

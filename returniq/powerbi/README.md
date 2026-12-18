@@ -4,7 +4,7 @@ Open the root ReturnIQ-360.pbip. Preserve the existing table names and culture. 
 
 Four reporting views remain DirectQuery: vw_order_item_fact, vw_return_case_fact, vw_return_financial_summary and vw_return_reduction_scenarios. The scenario view is disconnected; item keys filter returns one way.
 
-Use localhost:55432 / returniq_demo and the restricted returniq_bi role. Configure any password privately in Desktop. Existing database setup is complete; do not rerun schema or role scripts for ordinary validation.
+Use localhost:55432 / returniq_demo and the restricted returniq_bi role. The portable setup generates a private SCRAM password for this role in the Git-ignored `data/.returniq-credentials.json`; use it in Desktop if prompted. Do not copy credentials into the report, source files or Git. Existing database setup is automatic; do not rerun schema or role scripts for ordinary validation.
 
 The reporting view exposes refund_duration_hours directly. All four partitions use standard PostgreSQL view navigation with no explicit native SQL. See the root NATIVE_QUERY_FIX.md if an already-open Desktop session still shows the previous approval dialog.
 

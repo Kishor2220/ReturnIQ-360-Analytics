@@ -1,6 +1,6 @@
 # PostgreSQL guide
 
-Use PostgreSQL 17 on 127.0.0.1 port 55432, database returniq_demo. Power BI uses localhost:55432. Port 5432 is unrelated. This installation expects data/postgresql and the PostgreSQL 17 binaries under Program Files.
+The portable application uses PostgreSQL 17 on 127.0.0.1 port 55432, database returniq_demo, with a project-owned cluster under data/postgresql. Power BI uses localhost:55432. Port 5432 is unrelated. Use `.\start.ps1` on Windows or `bash start.sh` on Linux/Codespaces to install prerequisites, create private SCRAM credentials, restore the private dump on first run, verify the baseline and launch the dashboard. Credentials are stored in ignored `data/.returniq-credentials.json`.
 
 | Schema | Purpose |
 |---|---|
@@ -10,7 +10,7 @@ Use PostgreSQL 17 on 127.0.0.1 port 55432, database returniq_demo. Power BI uses
 | sim_returns | Cost assumptions, runs, cases, events, financial summary and risk summary |
 | reporting | Four DirectQuery views |
 
-The importer uses the names in returniq/scripts/import_olist.py. A fresh installation requires data from the [Olist public dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) or an authorized private restore. Existing installations already contain the data. Never run the importer on demonstration day.
+The importer uses the names in returniq/scripts/import_olist.py. The portable release restores its included private database dump; a source checkout requires an authorized private copy at backups/returniq_finalization_20261212.dump or a RETURNIQ_BACKUP_PATH value. Never run the importer during ordinary startup or demonstration.
 
 The setup order on an empty, separate instance is schema 001, historical import, reporting views 002, and restricted role 003. Script 001 seeds cost assumptions only. Migration 004 is for older return-case views missing refund_duration_hours. Role script 003 targets returniq_demo and changes shared role settings. Do not use it as a test fixture.
 
@@ -22,7 +22,7 @@ Use reporting.vw_order_item_fact for price, geography and purchase month. Use re
 
 ## Local dashboard reset
 
-Reset is disabled by default. It is available only when `RETURNIQ_ALLOW_RESET=1` is set for the local dashboard and `DATABASE_URL` targets `returniq_demo` on `127.0.0.1:55432` as user `32kis`. The reset handler verifies the connected database identity as well.
+Reset is disabled by default. The legacy reset route is available only when `RETURNIQ_ALLOW_RESET=1` is set for the local dashboard and `DATABASE_URL` targets `returniq_demo` on `127.0.0.1:55432` as user `32kis`. The reset handler verifies the connected database identity as well. The portable application connects as `returniq_owner`, so this guard intentionally keeps reset disabled.
 
 To opt in from PowerShell, set the variables in the shell that will launch Flask. If Flask is already running, restart only the dashboard through its process manager; leave PostgreSQL running.
 
@@ -38,10 +38,10 @@ The dashboard refreshes its session-bound CSRF token from the metrics response b
 
 ## Recovery
 
-The private backup directory is listed in [the verification report](STABILIZATION_REPORT.md). Keep it outside any repository. The archive contains private local configuration and source datasets. Preserve the original cluster. Never copy live data files as a backup.
+The private release backup is `backups/returniq_finalization_20261212.dump`; it is excluded from Git. Preserve any pre-existing PostgreSQL cluster. Never copy live data files as a backup.
 
-1. For file rollback, stop Flask only, close Desktop, and extract original.zip to a separate folder. Compare manifest.json and restore only reviewed source or report files. Avoid restoring the old PID file, virtual environment or transient Desktop cache.
-2. For database recovery use PostgreSQL 17 pg_restore with --exit-on-error against a new, empty database created from template0 on port 55432. The existing cluster supplies roles. On another cluster the owner and reporting roles must be provisioned privately. Never use --clean against the demo.
-3. Verify the 29 tables against table-checks.json, inspect reporting totals, then review the restored database before switching any application. The read-only suite checks the original historical size and reconciles current simulated amounts.
+1. Stop only the project services with `.\stop.ps1` or `bash stop.sh`.
+2. Keep the original data directory untouched. If a restore needs recovery, inspect `data/postgresql` and the private dump first; startup deliberately refuses to overwrite a database or remove an interrupted restore.
+3. Use a new project directory and a verified private custom-format dump to perform a separate restore. Confirm the four acceptance counts and financial reconciliation before using it.
 
-A backup preserves the state at capture. If another batch was added later, take and verify a new dump before any live reset.
+A backup preserves the state at capture. Startup expects the included baseline counts; if the dataset is intentionally updated, review and update the package's acceptance expectations before distributing a new release.
