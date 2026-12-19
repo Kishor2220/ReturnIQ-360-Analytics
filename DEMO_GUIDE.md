@@ -2,10 +2,10 @@
 
 ## Before the audience arrives
 
-Open normal PowerShell and check this installation.
+Open PowerShell in the configured project folder containing `start.ps1`. For a new installation, complete [Windows setup](WINDOWS_SETUP.md) first.
 
 ~~~powershell
-Set-Location "$HOME\Downloads\ReturnIQ-360-Final"
+$env:DATABASE_URL = "postgresql://32kis@localhost:55432/returniq_demo"
 & 'C:\Program Files\PostgreSQL\17\bin\pg_isready.exe' -h 127.0.0.1 -p 55432 -d returniq_demo
 Get-NetTCPConnection -LocalPort 8081 -State Listen -ErrorAction SilentlyContinue
 ~~~
