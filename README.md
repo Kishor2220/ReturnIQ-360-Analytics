@@ -6,6 +6,19 @@ How much does a product return cost after the refund, collection, inspection, re
 
 [First-time setup](WINDOWS_SETUP.md) · [Run the project](#run-the-project) · [Five-minute demo](DEMO_GUIDE.md) · [Troubleshooting](WINDOWS_SETUP.md#troubleshooting)
 
+## Project at a glance
+
+| Evidence | Scope |
+| --- | --- |
+| 99,441 orders · 112,650 item keys | Historical Olist input; not simulated returns |
+| Six Power BI pages | DirectQuery, DAX, cost reconciliation and data quality |
+| 19/19 isolated tests · 9/9 live checks | Reported in the [14 December stabilization report](STABILIZATION_REPORT.md); not a fresh-machine acceptance test |
+| Repeatable simulator | Seeded rules, item-level eligibility and transactional batch writes |
+
+**Recruiter walkthrough:** [Report gallery and browser demo](https://kishor2220.github.io/#returniq) · [Small offline Python/SQL example](https://github.com/Kishor2220/Kishor2220/tree/main/examples) · [Architecture and key design](ARCHITECTURE.md).
+
+The saved demonstration includes legacy repeated item keys across earlier runs. New simulator batches exclude earlier cases; the database's existing unique constraint is scoped to a run. The figures are hypothetical, and the rule-based selection is not a trained or causal model. See [known limitations](KNOWN_LIMITATIONS.md).
+
 ## Where to start
 
 | Your situation | Next step |
