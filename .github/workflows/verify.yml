@@ -28,3 +28,37 @@ jobs:
       - name: Shut down this checkout
         if: always()
         run: bash stop.sh
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      RETURNIQ_PORT: "55439"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare PostgreSQL 17 tools
+        shell: pwsh
+        run: |
+          if (!(Test-Path 'C:\Program Files\PostgreSQL\17\bin\pg_ctl.exe')) {
+            choco install postgresql17 --yes --no-progress
+          }
+      - name: Start and restart with Windows PowerShell
+        shell: powershell
+        run: |
+          .\start.ps1
+          .\start.ps1
+          .\stop.ps1
+          .\start.ps1
+      - name: Verify the report bindings, database and simulation
+        shell: powershell
+        run: |
+          .\.venv\Scripts\python.exe -m returniq.tests.verify_release
+          if ($LASTEXITCODE -ne 0) { throw 'Isolated tests failed.' }
+          .\run_demo.ps1
+          .\.venv\Scripts\python.exe -m returniq.scripts.portable_runtime check
+      - name: Shut down this checkout
+        if: always()
+        shell: powershell
+        run: .\stop.ps1
