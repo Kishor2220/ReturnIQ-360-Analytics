@@ -20,9 +20,11 @@ class ReadOnlyAcceptance(unittest.TestCase):
                    (SELECT coalesce(sum(requested_events),0) FROM sim_returns.simulation_runs),
                    (SELECT count(*) FROM reporting.vw_return_case_fact)
         """)[0]
-        self.assertEqual(items,112650)
+        self.assertGreater(items,0)
         self.assertEqual(cases,requested)
-        self.assertEqual(cases,reported)
+        excluded = self.query("SELECT count(*) FROM sim_returns.return_cases WHERE archived_repeat")[0][0]
+        self.assertEqual(cases,reported+excluded)
+        self.assertEqual(self.query("SELECT count(*) - count(DISTINCT order_item_key) FROM reporting.vw_return_case_fact")[0][0],0)
     def test_financial_reconciliation(self):
         self.assertEqual(self.query("SELECT net_return_loss-(total_refunds+reverse_logistics_cost+inspection_cost+repair_cost-recovered_value) FROM sim_returns.v_financial_summary")[0][0],0)
     def test_refund_duration_source(self):
@@ -89,10 +91,10 @@ class ReadOnlyAcceptance(unittest.TestCase):
             response=c.get('/api/metrics')
             self.assertEqual(response.status_code,200)
             expected = self.query("""SELECT coalesce(sum(refund_amount+return_shipping_cost+
-                inspection_cost+repair_cost-recovery_value),0) FROM sim_returns.return_cases
+                inspection_cost+repair_cost-recovery_value),0) FROM sim_returns.v_active_cases
                 WHERE decision='APPROVED'""")[0][0]
             self.assertEqual(Decimal(str(response.get_json()['net_return_loss'])), expected)
             self.assertEqual(response.get_json()['simulated_cases'],
-                             self.query('SELECT count(*) FROM sim_returns.return_cases')[0][0])
+                             self.query('SELECT count(*) FROM sim_returns.v_active_cases')[0][0])
 if __name__=='__main__':unittest.main()
 

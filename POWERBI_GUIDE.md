@@ -1,6 +1,6 @@
 # Power BI review
 
-Open ReturnIQ-360.pbip. Keep both sibling folders in place. Use the restricted returniq_bi login on localhost:55432 / returniq_demo. Use Home → Refresh after a Flask run and wait for visuals to finish. DirectQuery issues source queries on demand. Timer-driven refresh has not been demonstrated.
+Open the PBIP path printed at launch. Keep both sibling folders in place. Use the restricted returniq_bi login on the printed server (default localhost:55432) and database returniq_demo. Use Home → Refresh after a Flask run and wait for visuals to finish. DirectQuery issues source queries on demand. Timer-driven refresh has not been demonstrated.
 
 | Page | What to demonstrate | Recommendation |
 |---|---|---|
@@ -9,12 +9,10 @@ Open ReturnIQ-360.pbip. Keep both sibling folders in place. Use the restricted r
 | Financial Intelligence | Refunds, freight, inspection, repair, recovery and reconciliation | Keep. Explain how the recovery amount reduces loss. |
 | Return Lifecycle | Approval, disposition and request-to-refund duration | Keep. Rejections have no refund duration. |
 | What-if Analysis | Change the hypothetical reduction from 0% to 30% | Keep. It answers a distinct planning question without writing records. |
-| Data Quality and System Status | Duplicate item keys, missing category, refund exceptions and state coverage | Keep. These indicators measure data quality, not service uptime. |
+| Data Quality and System Status | Excluded repeat cases, missing category, refund exceptions and state coverage | Keep. These indicators measure data quality, not service uptime. |
 
-The existing blue-and-white design, sidebar and all six page files are preserved. Use Ctrl+Click for navigation in Desktop edit mode. Geography and categories already have coverage. No extra page is needed. A future label clarification from Historical orders to Orders with items would explain why the fact differs from the full orders table. No page changes were made.
+The four DirectQuery tables use standard PostgreSQL navigation. The order item key filters cases in one direction. Sales, category and purchase month come from the source items. The What-if selector is disconnected.
 
-The model has four DirectQuery partitions with standard PostgreSQL navigation. One relationship links many simulated cases to the unique historical item key. Item filters flow to returns. A disconnected rate supplies hypothetical savings. Cultures remain en-US for the model and en-IN for source queries.
+An order with no item row is excluded from the Orders with items card. Delivered items require both delivered status and a timestamp. The report counts one active request per item. Excluded repeat cases sums the earlier duplicate records omitted from totals. Approval rate divides approvals by active requests. Approved return rate divides approvals by eligible delivered items.
 
-The Delivered Items measure now requires a delivery timestamp as well as delivered status. The previous status-only definition admitted eight additional rows. The SQL eligible key set and revised denominator both contain 110,189 items. Average refund hours uses the numeric elapsed time for approved returns. Case counts are not distinct customer counts.
-
-Estimated savings = current simulated net loss × chosen rate. Remaining loss = net loss − savings. At the 14 December baseline of R$152,500.53, 10% gives R$15,250.05 saved and R$137,250.48 remaining. At 20% the figures are R$30,500.11 and R$122,000.42. These examples change after a simulation.
+Check the sales source in Flask before presenting. A reduction of 10% estimates a saving equal to 10% of current simulated net loss. No database record changes.

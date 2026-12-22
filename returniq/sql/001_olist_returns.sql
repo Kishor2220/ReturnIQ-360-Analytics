@@ -101,23 +101,3 @@ FROM core.order_items oi JOIN core.orders o ON o.order_id=oi.order_id
 JOIN core.customers c ON c.customer_id=o.customer_id JOIN core.sellers s ON s.seller_id=oi.seller_id
 LEFT JOIN core.products p ON p.product_id=oi.product_id
 WHERE o.order_status='delivered' AND o.delivered_at IS NOT NULL;
-
-CREATE OR REPLACE VIEW sim_returns.v_financial_summary AS
-SELECT COALESCE((SELECT SUM(price) FROM core.order_items),0)::numeric(14,2) AS total_revenue,
-       (SELECT COUNT(DISTINCT order_id) FROM core.orders WHERE order_status='delivered') AS delivered_orders,
-       COUNT(DISTINCT rc.order_id) FILTER (WHERE rc.decision='APPROVED') AS returned_orders,
-       COUNT(*) FILTER (WHERE rc.decision='APPROVED') AS returned_items,
-       (COUNT(*) FILTER (WHERE rc.decision='APPROVED'))::numeric / NULLIF((SELECT COUNT(*) FROM core.v_eligible_return_items),0) AS return_rate_per_delivered_item,
-       COALESCE(SUM(rc.refund_amount) FILTER (WHERE rc.decision='APPROVED'),0)::numeric(14,2) AS total_refunds,
-       COALESCE(SUM(rc.return_shipping_cost) FILTER (WHERE rc.decision='APPROVED'),0)::numeric(14,2) AS reverse_logistics_cost,
-       COALESCE(SUM(rc.inspection_cost) FILTER (WHERE rc.decision='APPROVED'),0)::numeric(14,2) AS inspection_cost,
-       COALESCE(SUM(rc.repair_cost) FILTER (WHERE rc.decision='APPROVED'),0)::numeric(14,2) AS repair_cost,
-       COALESCE(SUM(rc.recovery_value) FILTER (WHERE rc.decision='APPROVED'),0)::numeric(14,2) AS recovered_value,
-       COALESCE(SUM(rc.refund_amount+rc.return_shipping_cost+rc.inspection_cost+rc.repair_cost-rc.recovery_value) FILTER (WHERE rc.decision='APPROVED'),0)::numeric(14,2) AS net_return_loss,
-       AVG(rc.refund_at-rc.request_at) FILTER (WHERE rc.decision='APPROVED') AS average_refund_duration
-FROM sim_returns.return_cases rc;
-CREATE OR REPLACE VIEW sim_returns.v_risk_summary AS
-SELECT e.seller_id, e.category_name_en, e.customer_state AS region, COUNT(*) FILTER (WHERE r.decision='APPROVED') AS returned_items,
-       SUM(r.refund_amount+r.return_shipping_cost+r.inspection_cost+r.repair_cost-r.recovery_value) FILTER (WHERE r.decision='APPROVED') AS net_return_loss
-FROM sim_returns.return_cases r JOIN core.v_eligible_return_items e USING(order_id,order_item_id)
-GROUP BY e.seller_id,e.category_name_en,e.customer_state;

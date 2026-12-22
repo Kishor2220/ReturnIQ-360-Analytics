@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sales come from Olist. Simulated loss includes refunds, shipping, inspection and repairs, less recovered value. The final sales month is partial.",
+                    "value": "Check the sales source in Flask. Simulated loss includes refunds, shipping, inspection and repairs, less recovered value. The final sales month is partial.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "13pt",

@@ -12,7 +12,7 @@ Delivered Orders =
 CALCULATE ( DISTINCTCOUNT ( 'Order Items'[order_id] ), 'Order Items'[order_status] = "delivered" )
 
 Delivered Items =
-CALCULATE ( COUNTROWS ( 'Order Items' ), 'Order Items'[order_status] = "delivered" )
+CALCULATE ( COUNTROWS ( 'Order Items' ), 'Order Items'[order_status] = "delivered", KEEPFILTERS ( NOT ISBLANK ( 'Order Items'[delivered_at] ) ) )
 
 // Product price only: excludes freight and avoids order-level payment multiplication.
 Total Delivered Product Revenue =

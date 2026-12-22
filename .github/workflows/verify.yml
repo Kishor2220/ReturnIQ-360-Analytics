@@ -1,0 +1,30 @@
+name: ReturnIQ verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      RETURNIQ_PORT: "55439"
+      RETURNIQ_PG_BIN: /usr/lib/postgresql/17/bin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Initialize and restart the sample
+        run: |
+          bash start.sh
+          bash start.sh
+          bash stop.sh
+          bash start.sh
+      - name: Check live sample and isolated writer tests
+        run: |
+          .venv/bin/python -m returniq.tests.verify_release
+          .venv/bin/python -m returniq.scripts.portable_runtime simulate
+          .venv/bin/python -m returniq.scripts.portable_runtime check
+      - name: Shut down this checkout
+        if: always()
+        run: bash stop.sh

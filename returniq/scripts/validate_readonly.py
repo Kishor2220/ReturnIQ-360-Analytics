@@ -14,7 +14,7 @@ def audit():
             def rows(s):
                 q.execute(s)
                 return [dict(zip([d.name for d in q.description],r)) for r in q.fetchall()]
-            result['counts']=rows("SELECT (SELECT count(*) FROM core.orders) orders,(SELECT count(*) FROM core.order_items) items,(SELECT count(*) FROM sim_returns.return_cases) cases,(SELECT count(*) FROM sim_returns.return_events) events")
+            result['counts']=rows("SELECT (SELECT count(*) FROM core.orders) orders,(SELECT count(*) FROM core.order_items) items,(SELECT count(*) FROM sim_returns.v_active_cases) cases,(SELECT count(*) FROM sim_returns.return_cases WHERE archived_repeat) excluded_repeats,(SELECT count(*) FROM sim_returns.return_events) events")
             result['financial']=rows('SELECT * FROM sim_returns.v_financial_summary')
             result['duration']=rows("SELECT avg(extract(epoch from(refund_at-request_at))/3600.0) exact_hours, avg(extract(epoch from(date_trunc('hour',refund_at)-date_trunc('hour',request_at)))/3600.0) hour_boundaries, min(refund_at-request_at) minimum, max(refund_at-request_at) maximum FROM reporting.vw_return_case_fact WHERE decision='APPROVED' AND refund_at IS NOT NULL")
             result['scenarios']=rows("SELECT reduction_rate, net_return_loss baseline,round(net_return_loss*reduction_rate,2) savings,round(net_return_loss*(1-reduction_rate),2) remaining FROM reporting.vw_return_financial_summary CROSS JOIN reporting.vw_return_reduction_scenarios WHERE reduction_rate IN(0,.1,.2,.3) ORDER BY reduction_rate")
@@ -56,4 +56,3 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args()
     r=audit();Path(a.output).write_text(json.dumps(r,indent=2,default=str),encoding='utf-8')
     print(json.dumps({k:v for k,v in r.items() if k not in ('fingerprints','catalog','indexes','triggers','view_permissions','flask')},indent=2,default=str))
-

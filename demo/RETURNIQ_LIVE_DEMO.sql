@@ -1,5 +1,5 @@
 -- ReturnIQ-360 | PostgreSQL 17 | DBeaver | Read-only demonstration
--- Historical Olist sales, simulated returns. All money is in Brazilian reais (BRL).
+-- Olist or synthetic sample sales, simulated returns. All money is in Brazilian reais (BRL).
 -- Put the cursor inside one SELECT and press Ctrl+Enter. Run A before and after Flask.
 
 -- A. DATABASE OVERVIEW AND TOTAL SIMULATED CASES
@@ -9,8 +9,9 @@ SELECT current_database() AS database_name,
        (SELECT count(*) FROM sim_returns.simulation_runs) AS total_runs,
        (SELECT run_id FROM sim_returns.simulation_runs
         ORDER BY created_at DESC, run_id DESC LIMIT 1) AS latest_run_id,
-       (SELECT count(*) FROM sim_returns.return_cases) AS simulated_cases,
-       (SELECT count(*) FROM sim_returns.return_events) AS lifecycle_events,
+       (SELECT count(*) FROM reporting.vw_return_case_fact) AS simulated_cases,
+       (SELECT count(*) FROM sim_returns.return_cases WHERE archived_repeat) AS excluded_repeats,
+       (SELECT count(*) FROM sim_returns.return_events JOIN sim_returns.v_active_cases USING(return_case_id)) AS lifecycle_events,
        f.total_refunds AS refunds_brl,
        f.net_return_loss AS net_loss_brl
 FROM reporting.vw_return_financial_summary AS f;
@@ -32,7 +33,7 @@ SELECT r.run_id,
 FROM (SELECT run_id, requested_events, created_at
       FROM sim_returns.simulation_runs
       ORDER BY created_at DESC, run_id DESC LIMIT 1) AS r
-JOIN sim_returns.return_cases AS c ON c.run_id = r.run_id
+JOIN reporting.vw_return_case_fact AS c ON c.run_id = r.run_id
 LEFT JOIN reporting.vw_order_item_fact AS i
        ON i.order_id = c.order_id AND i.order_item_id = c.order_item_id
 ORDER BY c.return_case_id;
@@ -47,7 +48,7 @@ SELECT r.run_id AS latest_run_id,
        round(100.0 * count(*) FILTER (WHERE c.decision = 'APPROVED')
              / count(*), 2) AS approval_pct,
        count(c.refund_at) AS refunded_cases
-FROM sim_returns.return_cases AS c
+FROM reporting.vw_return_case_fact AS c
 CROSS JOIN (SELECT run_id FROM sim_returns.simulation_runs
             ORDER BY created_at DESC, run_id DESC LIMIT 1) AS r
 CROSS JOIN (VALUES (1, 'Latest run'), (2, 'All runs')) AS s(pos, scope)
@@ -102,7 +103,7 @@ SELECT c.run_id,
        CASE WHEN e.event_type = 'DISPOSITIONED' THEN c.disposition END AS disposition,
        CASE WHEN e.event_type = 'REFUNDED' THEN c.refund_amount END AS refund_brl,
        e.return_event_id AS event_id
-FROM sim_returns.return_cases AS c
+FROM reporting.vw_return_case_fact AS c
 JOIN sim_returns.return_events AS e ON e.return_case_id = c.return_case_id
 WHERE c.run_id = (SELECT run_id FROM sim_returns.simulation_runs
                   ORDER BY created_at DESC, run_id DESC LIMIT 1)

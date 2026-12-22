@@ -13,7 +13,7 @@ from werkzeug.serving import ThreadedWSGIServer
 
 if __package__:
     from .scripts import simulate_returns as engine
-else:  # start.ps1 runs this file directly.
+else:  # Direct execution for local development.
     from scripts import simulate_returns as engine
 
 URL = os.getenv('DATABASE_URL', engine.DEFAULT_URL)
@@ -83,20 +83,41 @@ def prevent_api_caching(response):
 HTML = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="csrf-token" content="{{ csrf_token }}">
 <title>ReturnIQ-360</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body{font:17px system-ui;color:#173b70;background:#f5f8fc;max-width:840px;margin:5vh auto;padding:1rem}
-button{font:inherit;padding:.55rem .8rem;background:#2563eb;color:white;border:0;border-radius:6px;cursor:pointer}
-button:disabled{opacity:.55;cursor:default}#clear{background:#963434}
-pre{background:white;padding:1rem;white-space:pre-wrap}#status{font-weight:600}
+*{box-sizing:border-box}body{margin:0;color:#142b4f;background:#f5f8fc;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:clamp(18px,4vw,54px) 22px}
+header,.actions,.totals,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,.row{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1px}
+h1 span{color:#2765c4}h2{font-size:19px}p,small{color:#506581}small{font-size:14px}
+#source{color:#164a92;font-weight:650;background:#e5efff;border-radius:5px;padding:6px 12px}
+section,article{background:#fff;border:1px solid #dde6f2;border-radius:13px;padding:20px}
+.totals{margin:26px 0 16px}.totals article{flex:1 1 190px}.totals article:last-child{background:#142b4f;color:white}
+article:last-child small{color:#d6eaff}strong{display:block;font-size:clamp(21px,2.3vw,29px);letter-spacing:-.6px}
+.actions{margin-top:16px}button{font:600 15px system-ui;padding:11px 17px;background:#2058ba;color:white;border:0;border-radius:7px;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}button:hover:enabled{background:#123b80}#clear{background:#913536;margin-left:auto}
+#status{margin-top:12px;font-weight:600;color:#175e53}#out{margin-top:16px}.row{padding:9px 0;border-bottom:1px solid #edf1f7}
+.row:last-child{border:0}.row b{font-variant-numeric:tabular-nums}#out h2{margin-bottom:10px}
 </style>
-<h1>ReturnIQ-360</h1>
-<p>Historical Olist sales · Simulated returns · All amounts in Brazilian reais</p>
+<main>
+<header><h1>ReturnIQ<span> 360</span></h1><span id="source">{{ source_label }}</span></header>
+<p>Simulated returns · Amounts in Brazilian reais</p>
+<div class="totals">
+<article><small>Return requests</small><strong id="cases">—</strong></article>
+<article><small>Approved</small><strong id="approvals">—</strong></article>
+<article><small>Refunds</small><strong id="refunds">—</strong></article>
+<article><small>Net return loss</small><strong id="loss">—</strong></article>
+</div>
+<section><h2>Run a simulation</h2>
+<p>Each click saves a new batch. Refresh Power BI after it finishes.</p>
+<div class="actions">
 <button onclick="run(10)">Simulate 10</button>
 <button onclick="run(50)">Simulate 50</button>
 <button onclick="run(100)">Simulate 100</button>
-<button id="clear" onclick="clearCases()" disabled>Reset simulations</button>
-<p id="status" role="status"></p>
-<h2>All simulation runs</h2><pre id="out"></pre>
+<button id="clear" hidden onclick="clearCases()" disabled>Reset simulations</button>
+</div><p id="status" role="status" aria-live="polite"></p></section>
+<section id="out">Loading totals…</section>
+</main>
 <script>
 const statusLine=document.querySelector('#status'), output=document.querySelector('#out');
 let csrfToken=document.querySelector('meta[name="csrf-token"]').content;
@@ -108,13 +129,33 @@ async function load(){
     if(!r.ok) throw Error();
     if(!csrfToken) throw Error();
     metrics=await r.json();
-    output.textContent=Object.entries(metrics).filter(([k])=>k!=='reset_enabled'&&!/token/i.test(k))
-      .map(([k,v])=>k.replaceAll('_',' ')+': '+(v??'n/a')).join('\\n');
-    document.querySelectorAll('button:not(#clear)').forEach(b=>b.disabled=false);
+    const money=n=>'R$ '+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const count=n=>Number(n).toLocaleString('en-US');
+    for(const [id,value] of Object.entries({cases:count(metrics.simulated_cases),approvals:count(metrics.approved_cases),
+      refunds:money(metrics.total_refunds),loss:money(metrics.net_return_loss)})){
+      document.getElementById(id).textContent=value;
+    }
+    const title=document.createElement('h2');
+    title.textContent='All runs';
+    output.replaceChildren(title);
+    for(const [label,value] of [
+      ['Batches',count(metrics.simulated_runs)],['Rejected requests',count(metrics.rejected_cases)],
+      ['Lifecycle events',count(metrics.simulated_events)],['Excluded repeat cases',count(metrics.excluded_repeats)],
+      ['Unused eligible items',count(metrics.remaining_items)],['Reverse shipping',money(metrics.reverse_logistics_cost)],
+      ['Inspection',money(metrics.inspection_cost)],['Repairs',money(metrics.repair_cost)],
+      ['Recovered value',money(metrics.recovered_value)],['Average refund duration',metrics.average_refund_duration??'—'],
+      ['Source product revenue',money(metrics.total_revenue)],['Delivered orders',count(metrics.delivered_orders)],
+      ['Approved per eligible item',(100*(metrics.return_rate_per_delivered_item??0)).toFixed(3)+'%']]){
+      const row=document.createElement('div'), amount=document.createElement('b');
+      row.className='row'; amount.textContent=value; row.append(label,amount); output.append(row);
+    }
+    document.querySelectorAll('button:not(#clear)').forEach(b=>b.disabled=Number(b.textContent.split(' ')[1])>metrics.remaining_items);
     document.querySelector('#clear').disabled=!metrics.reset_enabled;
-    if(!metrics.reset_enabled) output.textContent+='\\nReset is locked for the demonstration.';
+    document.querySelector('#clear').hidden=!metrics.reset_enabled;
   } catch {
     metrics=null;
+    document.querySelectorAll('.totals strong').forEach(el=>el.textContent='—');
+    document.querySelectorAll('button').forEach(b=>b.disabled=true);
     output.textContent='Metrics unavailable. Check PostgreSQL and reload this page.';
   }
 }
@@ -156,7 +197,8 @@ load();
 
 @app.get('/')
 def index():
-    response = app.make_response(render_template_string(HTML, csrf_token=_csrf_token()))
+    response = app.make_response(render_template_string(
+        HTML, csrf_token=_csrf_token(), source_label=os.getenv('RETURNIQ_SOURCE', 'Local sales data')))
     if _reset_enabled():
         token = session.get('reset_token')
         if not isinstance(token, str) or _reset_token_was_used(token):
@@ -177,15 +219,19 @@ def metrics():
         conn.set_session(readonly=True)
         with conn, conn.cursor() as cur:
             cur.execute("""
-                SELECT row_to_json(summary),
-                       (SELECT count(*) FROM sim_returns.return_cases),
-                       (SELECT count(*) FROM sim_returns.return_cases WHERE decision='REJECTED'),
+                SELECT row_to_json(summary)::jsonb || jsonb_build_object(
+                           'excluded_repeats', (SELECT count(*) FROM sim_returns.return_cases WHERE archived_repeat),
+                           'remaining_items', (SELECT count(*) FROM core.v_eligible_return_items i
+                             WHERE NOT EXISTS (SELECT 1 FROM sim_returns.return_cases c
+                                 WHERE (c.order_id,c.order_item_id)=(i.order_id,i.order_item_id)))),
+                       (SELECT count(*) FROM sim_returns.v_active_cases),
+                       (SELECT count(*) FROM sim_returns.v_active_cases WHERE decision='REJECTED'),
                        (SELECT count(*) FROM sim_returns.simulation_runs),
-                       (SELECT count(*) FROM sim_returns.return_events)
+                       (SELECT count(*) FROM sim_returns.return_events JOIN sim_returns.v_active_cases USING (return_case_id))
                 FROM sim_returns.v_financial_summary summary
             """)
             result, total, rejected_count, run_count, event_count = cur.fetchone()
-            reset_allowed = _reset_enabled()
+            reset_allowed = _reset_enabled() and not result.get('excluded_repeats')
             result.update(simulated_cases=total, approved_cases=result['returned_items'],
                           rejected_cases=rejected_count, simulated_runs=run_count,
                           simulated_events=event_count, reset_enabled=reset_allowed)
@@ -260,13 +306,14 @@ if __name__ == '__main__':
     from logging.handlers import RotatingFileHandler
     from pathlib import Path
 
-    log_dir = Path(__file__).resolve().parents[1] / 'logs'
-    log_dir.mkdir(exist_ok=True)
-    handler = RotatingFileHandler(log_dir / 'dashboard.log', maxBytes=500000,
+    log_path = Path(os.getenv('RETURNIQ_LOG_FILE') or
+                    Path(__file__).resolve().parents[1] / 'logs' / 'dashboard.log')
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    handler = RotatingFileHandler(log_path, maxBytes=500000,
                                   backupCount=2, encoding='utf-8', delay=True)
     handler.setFormatter(Formatter('%(asctime)s %(levelname)s %(message)s'))
     app.logger.addHandler(handler)
     app.logger.setLevel('INFO')
-    server = _ExclusiveWSGIServer('127.0.0.1', 8081, app)
+    server = _ExclusiveWSGIServer('127.0.0.1', int(os.getenv('RETURNIQ_WEB_PORT', '8081')), app)
     server.log_startup()
     server.serve_forever()

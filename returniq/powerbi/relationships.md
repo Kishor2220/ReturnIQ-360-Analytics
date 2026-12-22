@@ -1,7 +1,7 @@
 # Power BI model
 
 Connect only to the reporting contract: `reporting.vw_order_item_fact`,
-`reporting.vw_return_case_fact`, and `reporting.vw_return_financial_summary`.
+`reporting.vw_return_case_fact`, `reporting.vw_return_financial_summary` and `reporting.vw_return_reduction_scenarios`.
 All records from `sim_returns` are simulated and must remain labelled **Simulated**.
 
 Relationships:

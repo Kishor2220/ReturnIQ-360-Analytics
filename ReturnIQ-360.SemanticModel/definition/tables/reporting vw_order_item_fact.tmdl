@@ -147,7 +147,7 @@ table 'reporting vw_order_item_fact'
 		formatString: 0
 		lineageTag: fef529f6-2fc8-426b-bef0-e9daf489c9b7
 
-	measure 'Cross-Batch Reused Historical Items' = COUNTROWS(FILTER(VALUES('reporting vw_return_case_fact'[order_item_key]), CALCULATE(DISTINCTCOUNT('reporting vw_return_case_fact'[run_id])) > 1))
+	measure 'Excluded Repeat Cases' = COALESCE(SUM('reporting vw_return_case_fact'[excluded_repeats]), 0)
 		formatString: 0
 		lineageTag: b0809bbb-7983-4cf8-a715-cf734a45e3b1
 

@@ -1,16 +1,16 @@
 # ReturnIQ-360 | Flask → DBeaver → Power BI
 
-Olist sales are historical. All returns, lifecycle events and losses are simulated.
+Sample sales are fictional. Imported Olist sales are historical. All returns, lifecycle events and losses are simulated.
 The [SQL script](RETURNIQ_LIVE_DEMO.sql) only reads data. **Simulate 10 in Flask commits ten new cases.** To keep the current count, skip the click and demonstrate the latest existing batch, or use an isolated environment.
 
 ## Before simulation
 
-1. Open the script in DBeaver. Select PostgreSQL `localhost:55432`, database `returniq_demo`. Use a login with SELECT access to both `sim_returns` and `reporting`. The restricted Power BI role alone lacks access to the simulation tables.
+1. Open the script in DBeaver. Select the printed PostgreSQL server (default `localhost:55432`), database `returniq_demo`. Use a login with SELECT access to both `sim_returns` and `reporting`. The restricted Power BI role alone lacks access to the simulation tables.
 2. Use a fresh editor session with auto-commit enabled. Clear any text selection, place the cursor inside **A**, and press **Ctrl+Enter**. Note the run ID, case count, refunds and net loss. Use the same shortcut for each section.
 
 ## After one authorized Simulate 10 click
 
-Wait for Flask to report success. Avoid a second click. If starting at 360 cases, expect 370 after one successful batch with no other activity.
+Wait for Flask to report success. Avoid a second click. If starting at 50 cases, expect 60 after one successful batch with no other activity.
 
 | Run | What to show |
 |---|---|
@@ -26,12 +26,4 @@ Each query independently selects the newest visible run by creation time and the
 
 Rerun **A**, **C** and **D**. Note the **All runs** totals. Clear report filters and choose **Home → Refresh** in Desktop. Compare requests and decisions on Return Risk Analysis, then refunds and net loss on Financial Intelligence. Allow the visuals to finish loading.
 
-## Rehearsal snapshot · 13 December 2026
-
-Run 61 contained cases 379–388, seven approvals, three rejections and 62 events. Compare approved case 379 with rejected case 382. These IDs are examples only.
-
-| Scope | Cases | Refunds | Net loss |
-|---|---:|---:|---:|
-| Earlier runs | 330 | R$44,281.79 | R$144,692.61 |
-| Latest batch | 10 | R$1,085.43 | R$2,602.64 |
-| All runs | 340 | R$45,367.22 | R$147,295.25 |
+If a legacy batch contains excluded repeats, its stored request count can exceed its active count. New batches have one active case per requested item.

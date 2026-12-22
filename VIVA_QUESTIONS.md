@@ -2,7 +2,7 @@
 
 **What problem does this solve?** It shows how assumed product returns could affect the cost of historical orders.
 
-**Which data is real?** Olist supplied historical commerce records. The simulator supplies return requests, decisions, events and associated amounts.
+**Which data is real?** The sample is fictional. The optional Olist dataset supplies historical commerce records. The simulator supplies return requests, decisions, events and associated amounts.
 
 **Why store a case at item level?** One order can contain products from several sellers. The order ID and item number identify the specific purchase.
 
@@ -16,7 +16,7 @@
 
 **What if a transaction fails?** The batch rolls back together. Identity numbers can have gaps. Use row counts rather than the largest ID.
 
-**Why can a historical item appear twice today?** Previous software only checked within one batch. The new selector skips every used key. Earlier data remains pending an approved clean start.
+**Why can a historical item appear twice today?** Previous software only checked within one batch. The new selector skips every used key. Only the earliest case counts. Later copies remain available for audit.
 
 **How is loss calculated?** Add refunds, reverse shipping, inspection and repair, then subtract recovered value.
 

@@ -23,11 +23,11 @@
                       "Entity": "reporting vw_order_item_fact"
                     }
                   },
-                  "Property": "Duplicate Historical Item Keys"
+                  "Property": "Excluded Repeat Cases"
                 }
               },
-              "queryRef": "reporting vw_order_item_fact.Duplicate Historical Item Keys",
-              "nativeQueryRef": "Duplicate Historical Item Keys"
+              "queryRef": "reporting vw_order_item_fact.Excluded Repeat Cases",
+              "nativeQueryRef": "Excluded Repeat Cases"
             }
           ]
         }
@@ -110,7 +110,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Duplicate item keys'"
+                  "Value": "'Excluded repeat cases'"
                 }
               }
             },

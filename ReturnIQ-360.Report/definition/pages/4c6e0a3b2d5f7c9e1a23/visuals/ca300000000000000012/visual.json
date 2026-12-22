@@ -110,7 +110,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Historical orders'"
+                  "Value": "'Orders with items'"
                 }
               }
             },

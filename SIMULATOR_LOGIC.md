@@ -9,4 +9,6 @@
 7. Request occurs 1–21 days after delivery. Decide 1–3 days later. Rejected cases end there with zero costs. Approved cases progress through label, transit, receipt, inspection, disposition and refund. Receipt is 2–7 days after approval, inspection one day later and refund 1–4 days after inspection. Tied stages are ordered by event ID.
 8. Refund equals price plus freight. Shipping combines the base cost, ZIP gap times its coefficient and R$0.08 per kg. Inspection applies to approvals. Repair cost applies only to REPAIR. Recovery equals item price times the disposition rate for RESTOCK, OPEN_BOX, REPAIR or DISCARD. The existing parameter row and PostgreSQL currency precision are preserved.
 
-Net loss = refunds + reverse shipping + inspection + repair − recovery. Flask reports the batch and then cumulative totals. The historical duplicate cases remain until an approved reset. Direct SQL writers outside the engine are still subject only to the existing per-run unique constraint.
+Net loss = refunds + reverse shipping + inspection + repair − recovery. Flask reports the batch and then cumulative totals.
+
+The database enforces one active case per item across runs. Legacy repeats remain stored. The report counts the earliest case and shows the excluded repeat count separately.

@@ -216,6 +216,12 @@ table 'reporting vw_return_case_fact'
 		summarizeBy: average
 		sourceColumn: refund_duration_hours
 
+	column excluded_repeats
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: excluded_repeats
+
 	partition 'reporting vw_return_case_fact' = m
 		mode: directQuery
 		source =
